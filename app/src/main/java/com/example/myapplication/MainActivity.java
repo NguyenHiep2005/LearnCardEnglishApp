@@ -6,7 +6,11 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.example.myapplication.data.SessionManager;
+import com.example.myapplication.reminder.ReminderScheduler;
 import com.example.myapplication.ui.common.UiUtils;
+import android.Manifest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import com.example.myapplication.ui.home.HomeFragment;
 import com.example.myapplication.ui.library.LibraryFragment;
 import com.example.myapplication.ui.profile.ProfileFragment;
@@ -50,6 +54,16 @@ public class MainActivity extends AppCompatActivity {
         });
         if (savedInstanceState == null) {
             nav.setSelectedItemId(R.id.nav_home);
+            setupReminder();
+        }
+    }
+
+    /** Đặt lịch nhắc học; lần đầu vào app (Android 13+) thì xin quyền hiện thông báo. */
+    private void setupReminder() {
+        ReminderScheduler.sync(this);
+        if (SessionManager.get(this).reminderOn() && !ReminderScheduler.hasPermission(this)) {
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { })
+                    .launch(Manifest.permission.POST_NOTIFICATIONS);
         }
     }
 

@@ -11,6 +11,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.example.myapplication.R;
 import com.example.myapplication.data.model.Dtos.StatsOut;
+import com.example.myapplication.reminder.ReminderScheduler;
 import com.example.myapplication.ui.common.BaseViewModel;
 import com.example.myapplication.ui.common.Event;
 
@@ -61,7 +62,10 @@ public class ProfileViewModel extends BaseViewModel {
     }
 
     public boolean reminderOn() { return session.reminderOn(); }
-    public void setReminder(boolean on) { session.setReminder(on); }
+    public void setReminder(boolean on) {
+        session.setReminder(on);
+        ReminderScheduler.sync(getApplication());
+    }
 
     /** Bật/tắt chế độ tối: lưu lại rồi áp dụng cho toàn app (các màn hình tự vẽ lại). */
     public void setDarkMode(boolean on) {
@@ -97,6 +101,7 @@ public class ProfileViewModel extends BaseViewModel {
 
     public void logout() {
         session.clear();
+        ReminderScheduler.cancel(getApplication());
         loggedOut.setValue(new Event<>(true));
     }
 }
