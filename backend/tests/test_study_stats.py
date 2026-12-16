@@ -121,3 +121,27 @@ def test_stats(client, register, make_deck, set_today):
     assert len(s["last_7_days"]) == 7
     assert [d["count"] for d in s["last_7_days"]][-2:] == [2, 2]
     assert s["current_streak"] == 2
+
+
+def test_new_user_without_decks(client, register):
+    """Tài khoản mới tinh: các màn hình chính đều nhận dữ liệu rỗng hợp lệ, không lỗi."""
+    h = register()
+    for scope in ("all", "mine", "public"):
+        r = client.get(f"/decks?scope={scope}", headers=h)
+        assert r.status_code == 200 and r.json() == [], scope
+    stats = client.get("/stats", headers=h).json()
+    assert stats["deck_count"] == 0 and stats["total_reviews"] == 0 and stats["cards_due_today"] == 0
+    assert stats["current_streak"] == 0 and stats["retention_rate"] is None
+    assert len(stats["last_7_days"]) == 7 and all(d["count"] == 0 for d in stats["last_7_days"])
+
+
+def test_empty_deck_cards_and_copy(client, register, make_deck):
+    a = register("a@example.com")
+    b = register("b@example.com")
+    deck = make_deck(a, title="Empty", cards=(), is_public=True)
+    assert client.get(f"/decks/{deck['id']}/cards", headers=a).json() == []
+    assert client.get(f"/decks/{deck['id']}", headers=a).json()["card_count"] == 0
+
+    copy = client.post(f"/decks/{deck['id']}/copy", headers=b)
+    assert copy.status_code == 201 and copy.json()["card_count"] == 0
+    assert client.get(f"/decks/{copy.json()['id']}/study", headers=b).json()["cards"] == []
