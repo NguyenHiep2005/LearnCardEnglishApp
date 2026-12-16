@@ -5,5 +5,7 @@ psycopg[binary]>=3.2
 pyjwt>=2.9
 pwdlib[argon2]>=0.2
 pydantic-settings>=2.4
+sqladmin>=0.20        # trang quản trị /admin
+itsdangerous>=2.1     # cookie phiên đăng nhập của /admin
 tzdata              # dữ liệu múi giờ cho zoneinfo (bắt buộc trên Windows)
 pytest>=8           # kiểm thử

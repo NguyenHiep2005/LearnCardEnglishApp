@@ -33,10 +33,14 @@ class User(Base):
     current_streak: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     longest_streak: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     last_study_date: Mapped[date | None] = mapped_column(Date)
+    is_admin: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
 
     decks: Mapped[list["Deck"]] = relationship(
         back_populates="owner", cascade="all, delete-orphan", passive_deletes=True
     )
+
+    def __str__(self) -> str:  # tên hiển thị trong trang /admin
+        return self.email
 
 
 class PasswordReset(Base):
@@ -75,6 +79,9 @@ class Deck(Base):
         order_by="Card.id",
     )
 
+    def __str__(self) -> str:
+        return f"#{self.id} {self.title}"
+
 
 class Card(Base):
     __tablename__ = "cards"
@@ -89,6 +96,9 @@ class Card(Base):
     example: Mapped[str | None] = mapped_column(Text)
 
     deck: Mapped[Deck] = relationship(back_populates="cards")
+
+    def __str__(self) -> str:
+        return self.word
 
 
 class CardProgress(Base):

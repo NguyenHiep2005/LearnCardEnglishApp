@@ -43,6 +43,9 @@ app/
 ├── permissions.py  # quyền xem / sửa bộ thẻ
 ├── scheduler.py    # SM-2 rút gọn + streak + "hôm nay" theo múi giờ
 ├── seed.py         # dữ liệu mẫu
+├── seed_fake.py    # dữ liệu giả số lượng lớn
+├── admin.py        # trang quản trị /admin (sqladmin)
+├── create_admin.py # cấp / gỡ quyền admin
 └── routers/        # auth, decks, cards, study, stats
 alembic/versions/   # migration
 tests/              # pytest
@@ -76,6 +79,24 @@ Mọi endpoint (trừ `/auth/register`, `/auth/login`, `/auth/forgot-password`, 
 Mỗi `DeckOut` có sẵn `card_count`, `due_count`, `new_count` và `is_owner` để app hiển thị ngay.
 
 **Lỗi:** server trả về JSON `{"detail": "..."}`. Lỗi kiểm tra dữ liệu (422) có `detail` là một danh sách.
+
+## Trang quản trị (/admin)
+
+Mở http://localhost:8000/admin, đăng nhập bằng email + mật khẩu của một tài khoản có `is_admin = true`.
+Quản lý người dùng, bộ thẻ, từ vựng (xem, tìm, sửa, xóa, xuất CSV). Mật khẩu (`password_hash`) không bao giờ hiện ra;
+muốn đặt lại mật khẩu cho ai thì điền ô **Mật khẩu mới** trong form sửa.
+
+Tạo admin đầu tiên (sau khi đã chạy `alembic upgrade head`):
+
+```powershell
+python -m app.create_admin ban@gmail.com            # tài khoản đã đăng ký trong app: cấp quyền admin
+python -m app.create_admin admin@learncard.app      # chưa có: tạo mới, script hỏi mật khẩu
+python -m app.create_admin --list                   # xem ai đang là admin
+python -m app.create_admin ban@gmail.com --revoke   # gỡ quyền
+```
+
+Có admin rồi thì cấp quyền cho người khác ngay trên trang /admin (tích ô **Admin** khi sửa người dùng).
+Admin không tự gỡ quyền hoặc tự xóa chính mình được, để luôn còn ít nhất một người vào được.
 
 ## Quên mật khẩu
 
