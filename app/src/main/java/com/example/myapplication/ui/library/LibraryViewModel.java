@@ -35,6 +35,9 @@ public class LibraryViewModel extends BaseViewModel {
     /** Phát id bộ vừa tạo để UI mở màn chi tiết. */
     public LiveData<Event<Integer>> getOpenDeck() { return openDeck; }
 
+    public boolean hasQuery() { return query != null && !query.isEmpty(); }
+    public String scope() { return scope; }
+
     /** Gõ tìm kiếm: đợi 300 ms sau phím cuối rồi mới gọi API. */
     public void setQuery(String q) {
         if (q.equals(query)) return;

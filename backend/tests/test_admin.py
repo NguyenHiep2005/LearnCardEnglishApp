@@ -75,9 +75,15 @@ def test_admin_sees_users_without_password_hash(admin_client):
         assert "argon2" not in r.text and "password_hash" not in r.text, url
     assert "user@example.com" in admin_client.get("/admin/user/list").text
 
-    export = admin_client.get("/admin/user/export/csv")
-    assert export.status_code == 200
-    assert "argon2" not in export.text and "password_hash" not in export.text
+
+
+def test_export_disabled(admin_client):
+    add_user("boss@example.com", is_admin=True)
+    login(admin_client, "boss@example.com")
+    for table in ("user", "deck", "card"):
+        assert "/export/" not in admin_client.get(f"/admin/{table}/list").text, table
+        for fmt in ("csv", "json"):
+            assert admin_client.get(f"/admin/{table}/export/{fmt}").status_code == 403, (table, fmt)
 
 
 def test_create_user_requires_password_and_hashes_it(admin_client):
@@ -180,3 +186,29 @@ def test_create_card_lists_decks_by_title(admin_client, register, make_deck):
     r = admin_client.post("/admin/card/create", data={"word": "fish", "meaning": "con cá"},
                           follow_redirects=False)
     assert r.status_code == 400  # phải chọn bộ thẻ
+
+
+def test_deck_time_shown_in_vietnam_time(admin_client, session_maker):
+    from datetime import datetime, timezone
+    admin_id = add_user("boss@example.com", is_admin=True)
+    with session_maker() as db:
+        deck = Deck(owner_id=admin_id, title="Timed",
+                    created_at=datetime(2026, 12, 16, 15, 7, tzinfo=timezone.utc))
+        db.add(deck)
+        db.commit()
+        deck_id = deck.id
+    login(admin_client, "boss@example.com")
+
+    for url in ("/admin/deck/list", f"/admin/deck/details/{deck_id}"):
+        text = admin_client.get(url).text
+        assert "16/12/2026 22:07" in text, url
+        assert "15:07" not in text, url
+
+
+def test_new_button_in_vietnamese(admin_client):
+    add_user("boss@example.com", is_admin=True)
+    login(admin_client, "boss@example.com")
+    for table, name in (("user", "Người dùng"), ("deck", "Bộ thẻ"), ("card", "Từ vựng")):
+        list_page = admin_client.get(f"/admin/{table}/list").text
+        assert f"Tạo {name}" in list_page and "New " not in list_page, table
+        assert f"Tạo {name}" in admin_client.get(f"/admin/{table}/create").text, table

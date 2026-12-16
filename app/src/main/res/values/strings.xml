@@ -76,6 +76,9 @@
     <string name="deck_cards_count">%1$d từ</string>
     <string name="deck_due">%1$d cần ôn</string>
     <string name="empty_search">Không tìm thấy bộ thẻ nào</string>
+    <string name="empty_library">Chưa có bộ thẻ nào.\nBấm + để tạo bộ đầu tiên.</string>
+    <string name="empty_public">Chưa có bộ thẻ công khai nào của người khác.</string>
+    <string name="tap_to_retry">Chạm vào đây để thử lại</string>
 
     <!-- Deck detail -->
     <string name="study_now">Học ngay</string>

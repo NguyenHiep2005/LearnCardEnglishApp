@@ -92,16 +92,21 @@ public class LibraryFragment extends Fragment {
         progress.setVisibility(r.isLoading() ? View.VISIBLE : View.GONE);
         if (r.isLoading()) return;
         if (r.isError()) {
+            // Mất mạng / lỗi server: báo lỗi và cho chạm để tải lại
             adapter.submit(null);
-            tvEmpty.setText(r.error);
+            tvEmpty.setText(r.error + "\n" + getString(R.string.tap_to_retry));
+            tvEmpty.setOnClickListener(x -> vm.refresh());
             tvEmpty.setVisibility(View.VISIBLE);
             return;
         }
+        tvEmpty.setOnClickListener(null);
+        tvEmpty.setClickable(false);
         adapter.submit(r.data);
         int words = 0;
         for (DeckOut d : r.data) words += d.cardCount;
         tvSubtitle.setText(getString(R.string.library_subtitle, r.data.size(), words));
-        tvEmpty.setText(R.string.empty_search);
+        tvEmpty.setText(vm.hasQuery() ? R.string.empty_search
+                : "public".equals(vm.scope()) ? R.string.empty_public : R.string.empty_library);
         tvEmpty.setVisibility(r.data.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

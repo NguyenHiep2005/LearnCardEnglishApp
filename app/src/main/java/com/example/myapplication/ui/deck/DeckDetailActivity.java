@@ -75,7 +75,19 @@ public class DeckDetailActivity extends AppCompatActivity implements CardAdapter
         vm.getCards().observe(this, s -> {
             adapter.submit(s.cards, s.status);
             ((TextView) findViewById(R.id.tvListTitle)).setText(getString(R.string.word_list) + " · " + s.cards.size());
-            findViewById(R.id.tvEmpty).setVisibility(s.cards.isEmpty() ? View.VISIBLE : View.GONE);
+            TextView empty = findViewById(R.id.tvEmpty);
+            empty.setText(R.string.empty_deck);
+            empty.setOnClickListener(null);
+            empty.setClickable(false);
+            empty.setVisibility(s.cards.isEmpty() ? View.VISIBLE : View.GONE);
+        });
+        vm.getCardsError().observe(this, err -> {
+            if (err == null) return;
+            // Chưa tải được danh sách từ (mất mạng): báo ngay tại chỗ, chạm để thử lại
+            TextView empty = findViewById(R.id.tvEmpty);
+            empty.setText(err + "\n" + getString(R.string.tap_to_retry));
+            empty.setOnClickListener(x -> vm.load());
+            empty.setVisibility(View.VISIBLE);
         });
         vm.getClose().observe(this, e -> { if (e.consume() != null) finish(); });
         vm.getOpenDeck().observe(this, e -> {

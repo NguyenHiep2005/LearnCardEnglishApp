@@ -83,7 +83,7 @@ Mỗi `DeckOut` có sẵn `card_count`, `due_count`, `new_count` và `is_owner` 
 ## Trang quản trị (/admin)
 
 Mở http://localhost:8000/admin, đăng nhập bằng email + mật khẩu của một tài khoản có `is_admin = true`.
-Quản lý người dùng, bộ thẻ, từ vựng (xem, tìm, sửa, xóa, xuất CSV). Mật khẩu (`password_hash`) không bao giờ hiện ra;
+Quản lý người dùng, bộ thẻ, từ vựng (xem, tìm, sửa, xóa; không có chức năng xuất file). Mật khẩu (`password_hash`) không bao giờ hiện ra;
 muốn đặt lại mật khẩu cho ai thì điền ô **Mật khẩu mới** trong form sửa.
 
 Tạo admin đầu tiên (sau khi đã chạy `alembic upgrade head`):

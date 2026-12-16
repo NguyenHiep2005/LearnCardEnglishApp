@@ -36,6 +36,7 @@ public class DeckDetailViewModel extends BaseViewModel {
     private int deckId = -1;
     private final MutableLiveData<DeckOut> deck = new MutableLiveData<>();
     private final MutableLiveData<CardsState> cards = new MutableLiveData<>();
+    private final MutableLiveData<String> cardsError = new MutableLiveData<>();
     private final MutableLiveData<Event<Boolean>> close = new MutableLiveData<>();
     private final MutableLiveData<Event<Integer>> openDeck = new MutableLiveData<>();
     private List<CardOut> cardList;
@@ -48,6 +49,8 @@ public class DeckDetailViewModel extends BaseViewModel {
 
     public LiveData<DeckOut> getDeck() { return deck; }
     public LiveData<CardsState> getCards() { return cards; }
+    /** Lỗi tải danh sách từ khi chưa có gì để hiện (mất mạng...); null = không lỗi. */
+    public LiveData<String> getCardsError() { return cardsError; }
     /** Đóng màn hình (bộ đã bị xóa hoặc không còn quyền xem). */
     public LiveData<Event<Boolean>> getClose() { return close; }
     /** Mở một bộ thẻ khác (bản sao vừa tạo). */
@@ -65,7 +68,9 @@ public class DeckDetailViewModel extends BaseViewModel {
             }
         });
         run(repo.cards(deckId), r -> {
-            if (r.isSuccess()) { cardList = r.data; combine(); }
+            if (r.isSuccess()) { cardList = r.data; cardsError.setValue(null); combine(); }
+            // 404 đã được xử lý ở trên (đóng màn hình); lần tải lại thất bại thì giữ danh sách cũ
+            else if (r.code != 404 && cardList == null) cardsError.setValue(r.error);
         });
         run(repo.study(deckId), r -> {
             if (r.isSuccess()) { study = r.data; combine(); }
