@@ -13,6 +13,8 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -20,6 +22,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.myapplication.R;
 import com.example.myapplication.ui.auth.LoginActivity;
 import com.example.myapplication.data.model.Accent;
+import com.example.myapplication.reminder.ReminderScheduler;
 import com.example.myapplication.ui.common.Speaker;
 import com.example.myapplication.ui.common.UiUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -34,6 +37,15 @@ public class ProfileFragment extends Fragment {
     /** Hộp thoại đổi mật khẩu đang mở (để hiện lỗi / đóng khi thành công). */
     private AlertDialog passwordDialog;
     private TextInputLayout tilOldPw, tilNewPw;
+    private MaterialSwitch swReminder;
+
+    /** Xin quyền thông báo (Android 13+) khi bật nhắc học; bị từ chối thì tắt công tắc. */
+    private final ActivityResultLauncher<String> notifPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) return;
+                if (swReminder != null) swReminder.setChecked(false);
+                Toast.makeText(requireContext(), R.string.reminder_permission_denied, Toast.LENGTH_LONG).show();
+            });
 
     @Nullable
     @Override
@@ -63,9 +75,14 @@ public class ProfileFragment extends Fragment {
 
         v.findViewById(R.id.rowGoal).setOnClickListener(x -> pickGoal());
 
-        MaterialSwitch swReminder = v.findViewById(R.id.swReminder);
-        swReminder.setChecked(vm.reminderOn());
-        swReminder.setOnCheckedChangeListener((b, on) -> vm.setReminder(on));
+        swReminder = v.findViewById(R.id.swReminder);
+        swReminder.setChecked(vm.reminderOn() && ReminderScheduler.hasPermission(requireContext()));
+        swReminder.setOnCheckedChangeListener((b, on) -> {
+            vm.setReminder(on);
+            if (on && !ReminderScheduler.hasPermission(requireContext())) {
+                notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+            }
+        });
         v.findViewById(R.id.rowReminder).setOnClickListener(x -> swReminder.toggle());
 
         MaterialSwitch swDark = v.findViewById(R.id.swDark);

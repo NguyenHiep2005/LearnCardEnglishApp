@@ -112,6 +112,12 @@
     <string name="best_streak">Streak cao nhất</string>
     <string name="settings">Cài đặt</string>
     <string name="daily_reminder">Nhắc học hằng ngày</string>
+    <string name="reminder_channel">Nhắc học hằng ngày</string>
+    <string name="reminder_title">Đến giờ ôn từ vựng rồi!</string>
+    <string name="reminder_due">Bạn có %1$d thẻ cần ôn hôm nay.</string>
+    <string name="reminder_streak">Học vài phút để giữ chuỗi %1$d ngày nhé 🔥</string>
+    <string name="reminder_generic">Dành 5 phút ôn lại từ vựng hôm nay nhé.</string>
+    <string name="reminder_permission_denied">Chưa được cấp quyền thông báo nên không thể nhắc học.</string>
     <string name="daily_goal">Mục tiêu mỗi ngày</string>
     <string name="voice">Giọng phát âm</string>
     <string name="voice_us">🇺🇸  Anh - Mỹ (US)</string>
