@@ -19,6 +19,7 @@ copy .env.example .env
 # 4. Tạo bảng + dữ liệu mẫu
 alembic upgrade head
 python -m app.seed          # tài khoản demo@learncard.app / demo123
+python -m app.seed_fake     # (tùy chọn) 30 người dùng giả + lịch sử ôn 60 ngày, mật khẩu 123456
 
 # 5. Chạy server
 fastapi dev app/main.py --host 0.0.0.0
@@ -35,9 +36,10 @@ app/
 ├── main.py         # tạo FastAPI, gắn router
 ├── config.py       # đọc .env (DATABASE_URL, SECRET_KEY, ...)
 ├── database.py     # engine, session, Base
-├── models.py       # 5 bảng: users, decks, cards, card_progress, review_logs
+├── models.py       # users, decks, cards, card_progress, review_logs, password_resets
 ├── schemas.py      # dữ liệu vào/ra (Pydantic)
 ├── auth.py         # argon2, JWT, get_current_user
+├── mailer.py       # gửi email (SMTP) hoặc in ra log khi chưa cấu hình
 ├── permissions.py  # quyền xem / sửa bộ thẻ
 ├── scheduler.py    # SM-2 rút gọn + streak + "hôm nay" theo múi giờ
 ├── seed.py         # dữ liệu mẫu
@@ -48,7 +50,7 @@ tests/              # pytest
 
 ## API
 
-Mọi endpoint (trừ `/auth/register` và `/auth/login`) cần header `Authorization: Bearer <token>`.
+Mọi endpoint (trừ `/auth/register`, `/auth/login`, `/auth/forgot-password`, `/auth/reset-password`) cần header `Authorization: Bearer <token>`.
 
 | Method | Endpoint | Việc làm |
 |---|---|---|
@@ -56,6 +58,8 @@ Mọi endpoint (trừ `/auth/register` và `/auth/login`) cần header `Authoriz
 | POST | `/auth/login` | Đăng nhập (401 nếu sai) |
 | GET, PUT | `/auth/me` | Xem, sửa tên hiển thị và múi giờ |
 | POST | `/auth/change-password` | Đổi mật khẩu |
+| POST | `/auth/forgot-password` body `{"email"}` | Gửi mã 6 số qua email (luôn 204, không lộ email nào đã đăng ký) |
+| POST | `/auth/reset-password` body `{"email", "code", "new_password"}` | Đặt mật khẩu mới bằng mã, trả về token như đăng nhập (400 nếu mã sai/hết hạn) |
 | GET | `/decks?q=&scope=all\|mine\|public&limit=&offset=` | Tìm bộ thẻ: bộ của mình trước, bộ công khai sau |
 | POST | `/decks` | Tạo bộ thẻ |
 | GET, PUT, DELETE | `/decks/{id}` | Xem, sửa, xóa bộ thẻ |
@@ -72,6 +76,14 @@ Mọi endpoint (trừ `/auth/register` và `/auth/login`) cần header `Authoriz
 Mỗi `DeckOut` có sẵn `card_count`, `due_count`, `new_count` và `is_owner` để app hiển thị ngay.
 
 **Lỗi:** server trả về JSON `{"detail": "..."}`. Lỗi kiểm tra dữ liệu (422) có `detail` là một danh sách.
+
+## Quên mật khẩu
+
+Mã có hiệu lực 15 phút, sai quá 5 lần thì phải xin mã mới, và mỗi email chỉ xin được 1 mã mỗi 60 giây.
+Server chỉ lưu bản băm của mã.
+
+- **Khi phát triển:** để trống `SMTP_HOST` trong `.env`. Mã sẽ được in ra cửa sổ chạy `fastapi dev`, ở dòng `[DEV] Chưa cấu hình SMTP...`.
+- **Gửi email thật:** điền các biến `SMTP_*` theo mẫu trong `.env.example`. Với Gmail, cần bật xác minh 2 bước và tạo App password.
 
 ## Kiểm thử
 

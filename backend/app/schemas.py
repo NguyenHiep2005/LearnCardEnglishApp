@@ -71,6 +71,16 @@ class ChangePasswordIn(BaseModel):
     new_password: str = Field(min_length=6, max_length=128)
 
 
+class ForgotPasswordIn(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordIn(BaseModel):
+    email: EmailStr
+    code: Annotated[Str, StringConstraints(pattern=r"^\d{6}$")]
+    new_password: str = Field(min_length=6, max_length=128)
+
+
 # ---------- Bộ thẻ ----------
 
 class DeckIn(BaseModel):

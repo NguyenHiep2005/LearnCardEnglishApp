@@ -20,8 +20,9 @@ import com.example.myapplication.data.model.Dtos.CardOut;
 import com.example.myapplication.data.model.Dtos.DeckOut;
 import com.example.myapplication.ui.common.DeckColors;
 import com.example.myapplication.ui.common.UiUtils;
+import com.example.myapplication.ui.quiz.QuizActivity;
+import com.example.myapplication.ui.quiz.QuizGenerator;
 import com.example.myapplication.ui.study.StudyActivity;
-import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
 
@@ -56,6 +57,12 @@ public class DeckDetailActivity extends AppCompatActivity implements CardAdapter
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.btnStudy).setOnClickListener(v -> StudyActivity.open(this, deckId));
         findViewById(R.id.btnDelete).setOnClickListener(v -> confirmDeleteDeck());
+        findViewById(R.id.btnQuiz).setOnClickListener(v -> openQuiz());
+        findViewById(R.id.btnCopy).setOnClickListener(v -> vm.copyDeck());
+        findViewById(R.id.btnEdit).setOnClickListener(v -> {
+            DeckOut deck = vm.getDeck().getValue();
+            if (deck != null) DeckDialogs.showDeckForm(this, deck, vm::updateDeck);
+        });
         findViewById(R.id.fabAdd).setOnClickListener(v -> AddCardActivity.open(this, deckId, null));
 
         RecyclerView rv = findViewById(R.id.rvCards);
@@ -105,20 +112,23 @@ public class DeckDetailActivity extends AppCompatActivity implements CardAdapter
         ((TextView) findViewById(R.id.tvMastered)).setText(String.valueOf(deck.learned()));
 
         findViewById(R.id.btnStudy).setEnabled(deck.cardCount > 0);
+        findViewById(R.id.btnQuiz).setEnabled(deck.cardCount > 0);
+        // Chủ bộ: sửa / xóa; người khác: sao chép về bộ của mình
+        findViewById(R.id.btnEdit).setVisibility(deck.isOwner ? View.VISIBLE : View.GONE);
         findViewById(R.id.btnDelete).setVisibility(deck.isOwner ? View.VISIBLE : View.GONE);
+        findViewById(R.id.btnCopy).setVisibility(deck.isOwner ? View.GONE : View.VISIBLE);
         findViewById(R.id.fabAdd).setVisibility(deck.isOwner ? View.VISIBLE : View.GONE);
+    }
 
-        // Nút thứ hai: chủ bộ -> sửa; người khác -> sao chép về bộ của mình
-        MaterialButton second = findViewById(R.id.btnQuiz);
-        if (deck.isOwner) {
-            second.setText(R.string.edit_deck);
-            second.setIconResource(R.drawable.ic_edit);
-            second.setOnClickListener(v -> DeckDialogs.showDeckForm(this, deck, vm::updateDeck));
-        } else {
-            second.setText(R.string.copy_deck);
-            second.setIconResource(R.drawable.ic_cards);
-            second.setOnClickListener(v -> vm.copyDeck());
+    /** Trắc nghiệm cần đủ từ khác nghĩa nhau để có 4 lựa chọn; thiếu thì báo luôn. */
+    private void openQuiz() {
+        DeckDetailViewModel.CardsState s = vm.getCards().getValue();
+        if (s != null && !QuizGenerator.canQuiz(s.cards)) {
+            Toast.makeText(this, getString(R.string.quiz_need_cards, QuizGenerator.MIN_CARDS),
+                    Toast.LENGTH_LONG).show();
+            return;
         }
+        QuizActivity.open(this, vm.deckId());
     }
 
     @Override

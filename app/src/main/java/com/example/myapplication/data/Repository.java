@@ -75,6 +75,16 @@ public final class Repository {
         return call(api.changePassword(new ChangePasswordIn(oldPw, newPw)));
     }
 
+    /** Gửi mã đặt lại mật khẩu tới email (server luôn trả 204, kể cả email chưa đăng ký). */
+    public LiveData<Result<Void>> forgotPassword(String email) {
+        return call(api.forgotPassword(new ForgotPasswordIn(email)));
+    }
+
+    /** Đặt mật khẩu mới bằng mã trong email; thành công thì lưu phiên đăng nhập luôn. */
+    public LiveData<Result<TokenOut>> resetPassword(String email, String code, String newPassword) {
+        return saveSession(api.resetPassword(new ResetPasswordIn(email, code, newPassword)));
+    }
+
     // ---------- Bộ thẻ ----------
     /** scope: all | mine | public */
     public LiveData<Result<List<DeckOut>>> decks(String q, String scope) {

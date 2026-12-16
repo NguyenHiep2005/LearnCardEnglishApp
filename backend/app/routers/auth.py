@@ -1,11 +1,24 @@
-from fastapi import APIRouter, HTTPException, Response, status
+import secrets
+from datetime import datetime, timedelta, timezone
+
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from app.auth import CurrentUser, DbSession, create_access_token, hash_password, verify_password
+from app import mailer
 from app.config import settings
-from app.models import User
-from app.schemas import ChangePasswordIn, LoginIn, RegisterIn, TokenOut, UserOut, UserUpdate
+from app.models import PasswordReset, User
+from app.schemas import (
+    ChangePasswordIn,
+    ForgotPasswordIn,
+    LoginIn,
+    RegisterIn,
+    ResetPasswordIn,
+    TokenOut,
+    UserOut,
+    UserUpdate,
+)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -69,3 +82,60 @@ def change_password(body: ChangePasswordIn, user: CurrentUser, db: DbSession):
     user.password_hash = hash_password(body.new_password)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+# ---------- Quên mật khẩu ----------
+
+INVALID_CODE = "Mã xác nhận không đúng hoặc đã hết hạn"
+
+
+def _utc(dt: datetime) -> datetime:
+    """SQLite trả về datetime không có múi giờ; mọi giá trị ở đây đều lưu theo UTC."""
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+@router.post("/forgot-password", status_code=status.HTTP_204_NO_CONTENT)
+def forgot_password(body: ForgotPasswordIn, db: DbSession, background: BackgroundTasks):
+    """Gửi mã 6 số tới email. Luôn trả 204 để không lộ email nào đã đăng ký."""
+    user = db.scalar(select(User).where(User.email == body.email.lower()))
+    if user is not None:
+        now = datetime.now(timezone.utc)
+        reset = db.get(PasswordReset, user.id)
+        too_soon = reset is not None and now - _utc(reset.created_at) < timedelta(
+            seconds=settings.RESET_CODE_RESEND_SECONDS
+        )
+        if not too_soon:
+            code = f"{secrets.randbelow(1_000_000):06d}"
+            if reset is None:
+                reset = PasswordReset(user_id=user.id)
+                db.add(reset)
+            reset.code_hash = hash_password(code)
+            reset.created_at = now
+            reset.expires_at = now + timedelta(minutes=settings.RESET_CODE_EXPIRE_MINUTES)
+            reset.attempts = 0
+            db.commit()
+            background.add_task(mailer.send_reset_code, user.email, code)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/reset-password", response_model=TokenOut)
+def reset_password(body: ResetPasswordIn, db: DbSession):
+    """Đổi mật khẩu bằng mã trong email; thành công thì đăng nhập luôn."""
+    user = db.scalar(select(User).where(User.email == body.email.lower()))
+    reset = db.get(PasswordReset, user.id) if user is not None else None
+    if (
+        reset is None
+        or _utc(reset.expires_at) < datetime.now(timezone.utc)
+        or reset.attempts >= settings.RESET_CODE_MAX_ATTEMPTS
+    ):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, INVALID_CODE)
+
+    if not verify_password(body.code, reset.code_hash):
+        reset.attempts += 1
+        db.commit()
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, INVALID_CODE)
+
+    user.password_hash = hash_password(body.new_password)
+    db.delete(reset)
+    db.commit()
+    return _token_for(user)
