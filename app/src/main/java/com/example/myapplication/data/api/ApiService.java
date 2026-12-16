@@ -21,6 +21,8 @@ public interface ApiService {
     @GET("auth/me") Call<UserOut> me();
     @PUT("auth/me") Call<UserOut> updateMe(@Body UserUpdate body);
     @POST("auth/change-password") Call<Void> changePassword(@Body ChangePasswordIn body);
+    @POST("auth/forgot-password") Call<Void> forgotPassword(@Body ForgotPasswordIn body);
+    @POST("auth/reset-password") Call<TokenOut> resetPassword(@Body ResetPasswordIn body);
 
     @GET("decks") Call<List<DeckOut>> decks(@Query("q") String q, @Query("scope") String scope);
     @POST("decks") Call<DeckOut> createDeck(@Body DeckIn body);

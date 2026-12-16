@@ -11,5 +11,17 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 ngày
     DEFAULT_TIMEZONE: str = "Asia/Ho_Chi_Minh"
 
+    # Quên mật khẩu
+    RESET_CODE_EXPIRE_MINUTES: int = 15
+    RESET_CODE_MAX_ATTEMPTS: int = 5
+    RESET_CODE_RESEND_SECONDS: int = 60
+
+    # Gửi email (để trống SMTP_HOST thì chỉ in mã ra log của server, tiện khi phát triển)
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM: str = ""
+
 
 settings = Settings()

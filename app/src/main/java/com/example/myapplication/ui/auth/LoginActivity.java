@@ -47,7 +47,7 @@ public class LoginActivity extends AppCompatActivity {
         findViewById(R.id.btnGoogle).setOnClickListener(v ->
                 Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show());
         findViewById(R.id.tvForgot).setOnClickListener(v ->
-                Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show());
+                ForgotPasswordActivity.open(this, text(tilEmail)));
         findViewById(R.id.tvGoRegister).setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
 

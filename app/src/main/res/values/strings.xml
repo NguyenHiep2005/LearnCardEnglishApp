@@ -27,6 +27,20 @@
     <string name="err_password_match">Mật khẩu nhập lại không khớp</string>
     <string name="err_terms">Bạn cần đồng ý điều khoản</string>
 
+    <!-- Quên mật khẩu -->
+    <string name="forgot_title">Quên mật khẩu</string>
+    <string name="forgot_subtitle">Nhập email đã đăng ký, chúng tôi sẽ gửi mã gồm 6 chữ số.</string>
+    <string name="reset_subtitle">Nhập mã đã gửi tới %1$s và đặt mật khẩu mới. Mã có hiệu lực trong 15 phút.</string>
+    <string name="btn_send_code">Gửi mã</string>
+    <string name="hint_code">Mã xác nhận</string>
+    <string name="btn_reset_password">Đặt lại mật khẩu</string>
+    <string name="resend_code">Gửi lại mã</string>
+    <string name="resend_code_in">Gửi lại mã sau %1$ds</string>
+    <string name="change_email">Đổi email</string>
+    <string name="code_sent">Nếu email đã đăng ký, mã sẽ được gửi tới hộp thư (kiểm tra cả mục Spam).</string>
+    <string name="err_code">Mã gồm 6 chữ số</string>
+    <string name="password_reset_done">Đã đổi mật khẩu</string>
+
     <!-- Nav -->
     <string name="nav_home">Trang chủ</string>
     <string name="nav_library">Thư viện</string>
@@ -66,6 +80,19 @@
     <!-- Deck detail -->
     <string name="study_now">Học ngay</string>
     <string name="quiz">Trắc nghiệm</string>
+    <string name="quiz_need_cards">Cần ít nhất %1$d từ (khác nghĩa nhau) để làm trắc nghiệm</string>
+    <string name="quiz_ask_meaning">Chọn nghĩa đúng</string>
+    <string name="quiz_ask_word">Chọn từ tiếng Anh đúng</string>
+    <string name="quiz_next">Câu tiếp theo</string>
+    <string name="quiz_see_result">Xem kết quả</string>
+    <string name="quiz_score">✓ %1$d</string>
+    <string name="quiz_result_great">Xuất sắc!</string>
+    <string name="quiz_result_good">Làm tốt lắm!</string>
+    <string name="quiz_result_try">Cố gắng thêm nhé!</string>
+    <string name="quiz_result_body">Bạn trả lời đúng %1$d / %2$d câu.</string>
+    <string name="quiz_review_words">Từ cần xem lại</string>
+    <string name="quiz_wrong_item">• %1$s: %2$s</string>
+    <string name="quiz_retry">Làm bài mới</string>
     <string name="word_list">Danh sách từ</string>
     <string name="add_word">Thêm từ</string>
     <string name="delete_card_q">Xóa từ \"%1$s\"?</string>

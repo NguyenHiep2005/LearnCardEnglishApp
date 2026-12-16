@@ -48,6 +48,19 @@ public final class Dtos {
         }
     }
 
+    public static class ForgotPasswordIn {
+        public String email;
+        public ForgotPasswordIn(String email) { this.email = email; }
+    }
+
+    public static class ResetPasswordIn {
+        public String email, code;
+        @SerializedName("new_password") public String newPassword;
+        public ResetPasswordIn(String email, String code, String newPassword) {
+            this.email = email; this.code = code; this.newPassword = newPassword;
+        }
+    }
+
     // ---------- Bộ thẻ ----------
     public static class DeckIn {
         public String title, description;

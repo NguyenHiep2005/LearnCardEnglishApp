@@ -27,7 +27,11 @@
         <activity
             android:name=".ui.auth.RegisterActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.auth.ForgotPasswordActivity"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".MainActivity" />
+        <activity android:name=".ui.quiz.QuizActivity" />
         <activity android:name=".ui.deck.DeckDetailActivity" />
         <activity
             android:name=".ui.deck.AddCardActivity"
