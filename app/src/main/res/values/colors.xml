@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bảng màu LearnCard: tím + san hô (khác bảng xanh dương/xanh lá của Figma) -->
+    <color name="violet">#6C4AE0</color>
+    <color name="violet_dark">#4A2DB5</color>
+    <color name="violet_soft">#EEE9FD</color>
+    <color name="coral">#FF7A59</color>
+    <color name="coral_dark">#E2593A</color>
+    <color name="coral_soft">#FFE9E2</color>
+    <color name="sun">#F2B233</color>
+    <color name="sun_soft">#FFF4D8</color>
+    <color name="teal">#1BA393</color>
+    <color name="teal_soft">#DBF4F0</color>
+    <color name="rose">#E0457B</color>
+    <color name="rose_soft">#FCE4EE</color>
+
+    <color name="bg">#F6F4FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#1E1B2E</color>
+    <color name="ink_2">#6B6880</color>
+    <color name="ink_3">#A19EB3</color>
+    <color name="line">#E7E3F0</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_70">#B3FFFFFF</color>
+
+    <!-- Màu theo ngữ nghĩa (đổi giá trị ở values-night) -->
+    <color name="sun_text">#B07C10</color>
+    <!-- Màu kem cố định (icon trên nền san hô), không đổi theo chế độ tối -->
+    <color name="cream">#FFF4D8</color>
+    <color name="ink_button">#1E1B2E</color>
+    <color name="on_ink_button">#FFFFFF</color>
+    <color name="surface_high">#FFFFFF</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

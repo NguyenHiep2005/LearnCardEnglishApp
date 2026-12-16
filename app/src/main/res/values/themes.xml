@@ -1,0 +1,193 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/violet</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/violet_soft</item>
+        <item name="colorOnPrimaryContainer">@color/violet_dark</item>
+        <item name="colorSecondary">@color/coral</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/coral_soft</item>
+        <item name="colorTertiary">@color/teal</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/ink_2</item>
+        <item name="colorOutline">@color/line</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="materialButtonStyle">@style/Widget.LC.Button</item>
+        <item name="textInputStyle">@style/Widget.LC.TextInput</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="linearProgressIndicatorStyle">@style/LC.LinearProgress</item>
+        <item name="circularProgressIndicatorStyle">@style/LC.CircularProgress</item>
+    </style>
+
+    <!-- Thanh tiến độ liền mạch (bỏ khe hở và chấm cuối kiểu M3 mới) -->
+    <style name="LC.LinearProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="indicatorTrackGapSize">0dp</item>
+        <item name="trackStopIndicatorSize">0dp</item>
+    </style>
+    <style name="LC.CircularProgress" parent="Widget.Material3.CircularProgressIndicator">
+        <item name="indicatorTrackGapSize">0dp</item>
+    </style>
+
+    <style name="Theme.MyApplication" parent="Base.Theme.MyApplication" />
+
+    <!-- Nút chính: bo tròn hoàn toàn, cao 56dp -->
+    <style name="Widget.LC.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="cornerRadius">28dp</item>
+    </style>
+
+    <style name="Widget.LC.Button.Coral">
+        <item name="backgroundTint">@color/btn_coral</item>
+    </style>
+
+    <style name="Widget.LC.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="strokeColor">@color/line</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="cornerRadius">28dp</item>
+    </style>
+
+    <style name="Widget.LC.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/violet</item>
+    </style>
+
+    <!-- Ô nhập: kiểu nền đặc (filled) bo góc 16dp, không gạch chân -->
+    <style name="Widget.LC.TextInput" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/bg</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxStrokeColor">@color/violet</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="startIconTint">@color/ink_2</item>
+        <item name="endIconTint">@color/ink_2</item>
+        <item name="hintTextColor">@color/violet</item>
+    </style>
+
+    <!-- Kiểu chữ -->
+    <style name="LC.Text.Display" parent="">
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+    <style name="LC.Text.Title" parent="">
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+    <style name="LC.Text.Body" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/ink_2</item>
+    </style>
+    <style name="LC.Text.Caption" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/ink_3</item>
+    </style>
+    <style name="LC.Text.Overline" parent="">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/ink_3</item>
+    </style>
+
+    <!-- Thẻ trắng bo 24dp, không đổ bóng -->
+    <style name="LC.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <!-- Thanh điều hướng dọc khi xoay ngang: cùng màu với LC.BottomNav -->
+    <style name="LC.NavRail" parent="Widget.Material3.NavigationRailView">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="itemIconTint">@color/nav_item</item>
+        <item name="itemTextColor">@color/nav_item</item>
+        <item name="itemActiveIndicatorStyle">@null</item>
+        <item name="itemRippleColor">@color/violet_soft</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="menuGravity">center</item>
+    </style>
+
+    <style name="LC.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="itemIconTint">@color/nav_item</item>
+        <item name="itemTextColor">@color/nav_item</item>
+        <item name="itemActiveIndicatorStyle">@null</item>
+        <item name="itemRippleColor">@color/violet_soft</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="LC.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">100dp</item>
+    </style>
+
+    <style name="LC.Text.HeaderNum" parent="">
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+    <style name="LC.Text.HeaderLabel" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/white_70</item>
+    </style>
+
+    <!-- Ô đánh giá trong màn ôn tập -->
+    <style name="LC.RateBox" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginHorizontal">4dp</item>
+        <item name="android:background">@drawable/bg_rate_box</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingVertical">14dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+    <style name="LC.RateLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+    <style name="LC.RateSub" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/ink_2</item>
+    </style>
+
+    <style name="LC.SettingRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

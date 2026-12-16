@@ -1,0 +1,9 @@
+fastapi[standard]>=0.115
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg[binary]>=3.2
+pyjwt>=2.9
+pwdlib[argon2]>=0.2
+pydantic-settings>=2.4
+tzdata              # dữ liệu múi giờ cho zoneinfo (bắt buộc trên Windows)
+pytest>=8           # kiểm thử

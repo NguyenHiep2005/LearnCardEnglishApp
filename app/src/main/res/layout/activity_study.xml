@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ôn tập: thanh tiến độ trên cùng, thẻ lật ở giữa, 4 nút đánh giá dạng ô màu ở dưới -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp">
+        <ImageButton
+            android:id="@+id/btnClose"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cancel"
+            android:src="@drawable/ic_close"
+            app:tint="@color/ink" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:layout_weight="1"
+            app:indicatorColor="@color/coral"
+            app:trackColor="@color/line"
+            app:trackCornerRadius="5dp"
+            app:trackThickness="10dp" />
+        <TextView
+            android:id="@+id/tvCounter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:fontFamily="sans-serif-medium"
+            android:minWidth="40dp"
+            android:gravity="end"
+            android:textColor="@color/ink_2" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/loading"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true" />
+    </FrameLayout>
+
+    <!-- Phiên học -->
+    <LinearLayout
+        android:id="@+id/session"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <FrameLayout
+            android:id="@+id/flipArea"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true">
+
+            <!-- Mặt trước -->
+            <LinearLayout
+                android:id="@+id/cardFront"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_flashcard_front"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="24dp">
+                <TextView
+                    android:id="@+id/tvWord"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:textColor="@color/white"
+                    android:textSize="40sp" />
+                <TextView
+                    android:id="@+id/tvPhonetic"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/white_70"
+                    android:textSize="18sp" />
+                <ImageButton
+                    android:id="@+id/btnSpeak"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="24dp"
+                    android:background="@drawable/bg_pill_white20"
+                    android:contentDescription="@string/voice"
+                    android:src="@drawable/ic_volume"
+                    app:tint="@color/white" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="40dp"
+                    android:drawablePadding="6dp"
+                    android:text="@string/tap_to_flip"
+                    android:textColor="@color/white_70"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Mặt sau -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBack"
+                style="@style/LC.Card"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="invisible"
+                app:cardCornerRadius="32dp"
+                app:strokeColor="@color/violet_soft"
+                app:strokeWidth="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="28dp">
+                    <TextView
+                        android:id="@+id/tvBackWord"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill"
+                        android:fontFamily="sans-serif-medium"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="6dp"
+                        android:textColor="@color/violet" />
+                    <TextView
+                        android:id="@+id/tvMeaning"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:textColor="@color/ink"
+                        android:textSize="30sp" />
+                    <TextView
+                        android:id="@+id/tvExample"
+                        style="@style/LC.Text.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:gravity="center"
+                        android:textSize="15sp"
+                        android:textStyle="italic" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShowAnswer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/ink_button"
+                    android:textColor="@color/on_ink_button"
+                    app:iconTint="@color/on_ink_button"
+            android:text="@string/show_answer" />
+
+        <LinearLayout
+            android:id="@+id/ratingRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:visibility="gone">
+            <LinearLayout android:id="@+id/rateAgain" style="@style/LC.RateBox"
+                android:backgroundTint="@color/rose_soft">
+                <TextView style="@style/LC.RateLabel" android:text="@string/rate_again" android:textColor="@color/rose" />
+                <TextView android:id="@+id/subAgain" style="@style/LC.RateSub" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/rateHard" style="@style/LC.RateBox"
+                android:backgroundTint="@color/sun_soft">
+                <TextView style="@style/LC.RateLabel" android:text="@string/rate_hard" android:textColor="@color/sun_text" />
+                <TextView android:id="@+id/subHard" style="@style/LC.RateSub" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/rateGood" style="@style/LC.RateBox"
+                android:backgroundTint="@color/violet_soft">
+                <TextView style="@style/LC.RateLabel" android:text="@string/rate_good" android:textColor="@color/violet" />
+                <TextView android:id="@+id/subGood" style="@style/LC.RateSub" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/rateEasy" style="@style/LC.RateBox"
+                android:backgroundTint="@color/teal_soft">
+                <TextView style="@style/LC.RateLabel" android:text="@string/rate_easy" android:textColor="@color/teal" />
+                <TextView android:id="@+id/subEasy" style="@style/LC.RateSub" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Hoàn thành -->
+    <LinearLayout
+        android:id="@+id/done"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+        <FrameLayout
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="@color/teal_soft">
+            <ImageView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_check"
+                app:tint="@color/teal" />
+        </FrameLayout>
+        <TextView
+            android:id="@+id/tvDoneTitle"
+            style="@style/LC.Text.Display"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/done_title" />
+        <TextView
+            android:id="@+id/tvDoneBody"
+            style="@style/LC.Text.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textSize="15sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/back_home" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAgain"
+            style="@style/Widget.LC.Button.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/study_again" />
+    </LinearLayout>
+</LinearLayout>

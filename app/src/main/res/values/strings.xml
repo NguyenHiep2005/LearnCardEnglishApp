@@ -1,0 +1,161 @@
+<resources>
+    <string name="app_name">LearnCard</string>
+    <string name="tagline">Mỗi ngày một ít, nhớ từ thật lâu</string>
+
+    <!-- Auth -->
+    <string name="login_title">Đăng nhập</string>
+    <string name="login_subtitle">Tiếp tục hành trình học từ vựng của bạn</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Mật khẩu</string>
+    <string name="hint_confirm_password">Nhập lại mật khẩu</string>
+    <string name="hint_name">Tên hiển thị</string>
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="btn_login">Đăng nhập</string>
+    <string name="or">hoặc</string>
+    <string name="btn_google">Tiếp tục với Google</string>
+    <string name="no_account">Chưa có tài khoản?</string>
+    <string name="sign_up">Đăng ký</string>
+    <string name="register_title">Tạo tài khoản</string>
+    <string name="register_subtitle">Chỉ mất 30 giây để bắt đầu</string>
+    <string name="agree_terms">Tôi đồng ý với điều khoản sử dụng</string>
+    <string name="btn_register">Tạo tài khoản</string>
+    <string name="have_account">Đã có tài khoản?</string>
+
+    <string name="err_required">Không được để trống</string>
+    <string name="err_email">Email không hợp lệ</string>
+    <string name="err_password_len">Mật khẩu cần ít nhất 6 ký tự</string>
+    <string name="err_password_match">Mật khẩu nhập lại không khớp</string>
+    <string name="err_terms">Bạn cần đồng ý điều khoản</string>
+
+    <!-- Nav -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_library">Thư viện</string>
+    <string name="nav_stats">Thống kê</string>
+    <string name="nav_profile">Cá nhân</string>
+
+    <!-- Home -->
+    <string name="hello_user">Xin chào, %1$s 👋</string>
+    <string name="streak_days">%1$d ngày</string>
+    <string name="today_due">Cần ôn hôm nay</string>
+    <string name="cards_unit">thẻ</string>
+    <string name="today_progress">Đã ôn %1$d / %2$d thẻ</string>
+    <string name="start_review">Bắt đầu ôn ngay</string>
+    <string name="overview">Tổng quan</string>
+    <string name="state_new">Mới</string>
+    <string name="state_learning">Đang học</string>
+    <string name="state_mastered">Thành thạo</string>
+    <string name="recent_decks">Bộ thẻ gần đây</string>
+    <string name="see_all">Xem tất cả</string>
+    <string name="word_of_day">Từ của ngày</string>
+
+    <!-- Library -->
+    <string name="library_subtitle">%1$d bộ thẻ · %2$d từ</string>
+    <string name="search_decks">Tìm bộ thẻ…</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_mine">Của tôi</string>
+    <string name="filter_public">Công khai</string>
+    <string name="new_deck">Bộ thẻ mới</string>
+    <string name="deck_name">Tên bộ thẻ</string>
+    <string name="deck_desc">Mô tả (không bắt buộc)</string>
+    <string name="create">Tạo</string>
+    <string name="cancel">Hủy</string>
+    <string name="deck_cards_count">%1$d từ</string>
+    <string name="deck_due">%1$d cần ôn</string>
+    <string name="empty_search">Không tìm thấy bộ thẻ nào</string>
+
+    <!-- Deck detail -->
+    <string name="study_now">Học ngay</string>
+    <string name="quiz">Trắc nghiệm</string>
+    <string name="word_list">Danh sách từ</string>
+    <string name="add_word">Thêm từ</string>
+    <string name="delete_card_q">Xóa từ \"%1$s\"?</string>
+    <string name="delete">Xóa</string>
+    <string name="coming_soon">Tính năng sắp ra mắt</string>
+    <string name="empty_deck">Bộ thẻ chưa có từ nào.\nBấm \"Thêm từ\" để bắt đầu.</string>
+
+    <!-- Add card -->
+    <string name="add_card_title">Thêm từ mới</string>
+    <string name="save">Lưu</string>
+    <string name="save_and_next">Lưu &amp; thêm tiếp</string>
+    <string name="preview">Xem trước</string>
+    <string name="hint_word">Từ tiếng Anh *</string>
+    <string name="hint_phonetic">Phiên âm</string>
+    <string name="hint_meaning">Nghĩa tiếng Việt *</string>
+    <string name="hint_example">Câu ví dụ</string>
+    <string name="saved_card">Đã lưu \"%1$s\"</string>
+
+    <!-- Study -->
+    <string name="tap_to_flip">Chạm để lật thẻ</string>
+    <string name="show_answer">Hiện đáp án</string>
+    <string name="rate_again">Quên</string>
+    <string name="rate_hard">Khó</string>
+    <string name="rate_good">Nhớ</string>
+    <string name="rate_easy">Dễ</string>
+    <string name="done_title">Hoàn thành! 🎉</string>
+    <string name="done_body">Bạn đã ôn %1$d thẻ. Nhớ tốt %2$d, cần ôn lại %3$d.</string>
+    <string name="back_home">Về trang chủ</string>
+    <string name="study_again">Ôn lại lần nữa</string>
+
+    <!-- Stats -->
+    <string name="streak_title">%1$d ngày liên tiếp</string>
+    <string name="streak_best">Kỷ lục của bạn: %1$d ngày</string>
+    <string name="this_week">Tuần này</string>
+    <string name="reviews_7d">Thẻ đã ôn · 7 ngày</string>
+    <string name="retention">Tỷ lệ ghi nhớ</string>
+    <string name="total_reviews">Tổng lượt ôn</string>
+    <string name="avg_day">TB / ngày</string>
+
+    <!-- Profile -->
+    <string name="edit_profile">Sửa hồ sơ</string>
+    <string name="decks">Bộ thẻ</string>
+    <string name="words_learned">Từ đã học</string>
+    <string name="best_streak">Streak cao nhất</string>
+    <string name="settings">Cài đặt</string>
+    <string name="daily_reminder">Nhắc học hằng ngày</string>
+    <string name="daily_goal">Mục tiêu mỗi ngày</string>
+    <string name="voice">Giọng phát âm</string>
+    <string name="voice_us">🇺🇸  Anh - Mỹ (US)</string>
+    <string name="voice_uk">🇬🇧  Anh - Anh (UK)</string>
+    <string name="voice_sample">Tomato, water, schedule.</string>
+    <string name="voice_missing">Máy chưa có giọng %1$s. Hãy cài dữ liệu giọng nói trong Cài đặt → Chuyển văn bản thành giọng nói.</string>
+    <string name="voice_downloading">Giọng %1$s chưa có sẵn trên máy, đang tải về (cần mạng). Trong lúc chờ sẽ đọc tạm bằng giọng khác.</string>
+    <string name="tts_unavailable">Máy chưa có bộ đọc văn bản nên không phát âm được</string>
+    <string name="listen">Nghe phát âm</string>
+    <string name="done">Xong</string>
+    <string name="dark_mode">Chế độ tối</string>
+    <string name="logout">Đăng xuất</string>
+
+    <!-- API -->
+    <string name="loading">Đang tải…</string>
+    <string name="logging_in">Đang đăng nhập…</string>
+    <string name="session_expired">Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại</string>
+    <string name="err_network">Không kết nối được máy chủ. Kiểm tra backend đang chạy và mạng.</string>
+    <string name="err_invalid_data">Dữ liệu không hợp lệ</string>
+    <string name="err_server">Lỗi máy chủ (%1$d)</string>
+    <string name="state_due">Cần ôn</string>
+    <string name="state_learned">Đã học</string>
+    <string name="learn_new_in">Học từ mới · %1$s</string>
+    <string name="nothing_due">Hôm nay không còn thẻ cần ôn</string>
+    <string name="no_decks_yet">Chưa có bộ thẻ nào. Vào Thư viện để tạo bộ đầu tiên.</string>
+    <string name="deck_cards_by">%1$d từ · %2$s</string>
+    <string name="deck_by">Của %1$s</string>
+    <string name="edit_deck">Sửa bộ thẻ</string>
+    <string name="copy_deck">Sao chép về</string>
+    <string name="copied">Đã sao chép thành bộ thẻ riêng của bạn</string>
+    <string name="deck_public_switch">Công khai cho mọi người</string>
+    <string name="delete_deck_q">Xóa bộ \"%1$s\"?</string>
+    <string name="delete_deck_msg">Toàn bộ %1$d từ và tiến độ học sẽ bị xóa vĩnh viễn.</string>
+    <string name="edit_card_title">Sửa từ</string>
+    <string name="interval_today">Hôm nay</string>
+    <string name="interval_days">%1$d ngày</string>
+    <string name="nothing_title">Đã ôn xong! ✨</string>
+    <string name="nothing_body">Không có thẻ nào đến hạn lúc này. Quay lại sau nhé.</string>
+    <string name="today">Nay</string>
+    <string name="my_decks">Bộ thẻ của tôi</string>
+    <string name="goal_value">%1$d thẻ</string>
+    <string name="goal_option">%1$d thẻ / ngày</string>
+    <string name="change_password">Đổi mật khẩu</string>
+    <string name="old_password">Mật khẩu hiện tại</string>
+    <string name="new_password">Mật khẩu mới</string>
+    <string name="password_changed">Đã đổi mật khẩu</string>
+</resources>

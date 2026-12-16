@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Khoảng cách ngang giữa 2 cột trong danh sách từ (0 khi chỉ có 1 cột) -->
+    <dimen name="card_row_gap">0dp</dimen>
+</resources>
