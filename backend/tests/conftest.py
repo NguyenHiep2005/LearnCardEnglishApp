@@ -58,6 +58,12 @@ def client():
 
 
 @pytest.fixture()
+def session_maker(client):
+    """Session tới DB test (bảng đã được fixture client tạo)."""
+    return TestingSession
+
+
+@pytest.fixture()
 def register(client):
     """Tạo tài khoản và trả về header Authorization."""
 

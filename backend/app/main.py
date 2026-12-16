@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 
+from app.admin import setup_admin
+from app.database import SessionLocal
 from app.routers import auth, cards, decks, stats, study
 
 app = FastAPI(
@@ -14,6 +16,8 @@ app.include_router(decks.router)
 app.include_router(cards.router)
 app.include_router(study.router)
 app.include_router(stats.router)
+
+setup_admin(app, SessionLocal)  # trang quản trị: http://localhost:8000/admin
 
 
 @app.get("/", tags=["health"])
