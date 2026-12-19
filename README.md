@@ -285,6 +285,7 @@ Sau khi sửa `local.properties`, luôn **Sync Gradle** rồi Run lại.
 | Tài khoản | Mật khẩu | Ghi chú |
 |---|---|---|
 | `demo@learncard.app` | `demo123` | Tài khoản **Admin**, có sẵn bộ thẻ mẫu. Đăng nhập được cả app lẫn trang `/admin` |
+| `an.bui1@seed.example.com` | `123456` | Người dùng thường, có sẵn lịch sử ôn tập để xem trang thống kê. Còn 29 tài khoản giả khác cùng mật khẩu, xem email trên trang `/admin` |
 
 **Khi chạy trên máy** (Cách B), database mới tạo thì **chưa có** tài khoản nào. Tạo bằng các lệnh:
 
