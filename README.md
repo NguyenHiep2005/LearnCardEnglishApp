@@ -2,7 +2,6 @@
 
 Ứng dụng Android giúp học từ vựng tiếng Anh bằng thẻ ghi nhớ và lặp lại ngắt quãng.
 
-Thiết kế: [Figma DuoCardEnglish](https://www.figma.com/design/QB9VjxiBhHpfCTXBYgYUUO/DuoCardEnglish?node-id=0-1&p=f)
 
 > Soạn từ mô tả chức năng, **chưa đối chiếu với nội dung Figma**.
 
