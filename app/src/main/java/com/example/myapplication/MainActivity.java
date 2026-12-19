@@ -22,10 +22,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.navigation.NavigationBarView;
 import com.google.android.material.navigationrail.NavigationRailView;
 
-/**
- * Màn hình chính chứa 4 tab: Trang chủ, Thư viện, Thống kê, Cá nhân.
- * Dọc: thanh điều hướng dưới đáy. Ngang (layout-land): thanh điều hướng dọc (rail) bên trái.
- */
+// màn hình chính có 4 tab: Trang chủ, Thư viện, Thống kê, Cá nhân
+// để dọc thì menu ở dưới, xoay ngang thì menu nằm bên trái
 public class MainActivity extends AppCompatActivity {
 
     private NavigationBarView nav;
@@ -58,7 +56,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /** Đặt lịch nhắc học; lần đầu vào app (Android 13+) thì xin quyền hiện thông báo. */
+    // đặt lịch nhắc học, lần đầu vào app thì xin quyền thông báo
     private void setupReminder() {
         ReminderScheduler.sync(this);
         if (SessionManager.get(this).reminderOn() && !ReminderScheduler.hasPermission(this)) {
@@ -67,10 +65,8 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Rail nằm sát mép trái nên nhận phần khuyết camera / thanh hệ thống bên trái;
-     * nội dung bên phải rail thì không cần chừa lề trái nữa.
-     */
+    // menu bên trái thì chừa chỗ cho camera / thanh hệ thống
+    // phần nội dung bên phải thì không cần chừa nữa
     private void setupRailInsets() {
         int types = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
         ViewCompat.setOnApplyWindowInsetsListener(nav, (v, insets) -> {
@@ -93,15 +89,15 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
-        updateStatusBar(nav.getSelectedItemId()); // tab đã được khôi phục ở bước này
+        updateStatusBar(nav.getSelectedItemId()); // lúc này tab đã được khôi phục rồi
     }
 
-    /** Trang chủ và Cá nhân có header tím -> chữ thanh trạng thái màu trắng. */
+    // tab Trang chủ với Cá nhân nền tím nên chữ thanh trạng thái để màu trắng
     private void updateStatusBar(int tabId) {
         UiUtils.lightStatusBar(this, tabId == R.id.nav_library || tabId == R.id.nav_stats);
     }
 
-    /** Cho phép fragment chuyển tab (vd. "Xem tất cả" -> Thư viện). */
+    // cho fragment gọi để chuyển tab
     public void selectTab(int menuId) {
         nav.setSelectedItemId(menuId);
     }

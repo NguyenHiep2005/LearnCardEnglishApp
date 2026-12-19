@@ -18,7 +18,7 @@ import com.example.myapplication.ui.common.UiUtils;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputLayout;
 
-/** Quên mật khẩu: bước 1 nhập email, bước 2 nhập mã và mật khẩu mới. */
+// màn quên mật khẩu: nhập email trước, sau đó nhập mã và mật khẩu mới
 public class ForgotPasswordActivity extends AppCompatActivity {
 
     private static final String EXTRA_EMAIL = "email";

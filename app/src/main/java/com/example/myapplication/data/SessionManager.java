@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import com.example.myapplication.data.model.Accent;
 import com.example.myapplication.data.model.Dtos;
 
-/** Lưu JWT, thông tin người dùng và cài đặt cục bộ trong SharedPreferences. */
+// lưu token, thông tin user và cài đặt vào SharedPreferences
 public final class SessionManager {
 
     private static final String PREFS = "learncard_session";
@@ -44,17 +44,17 @@ public final class SessionManager {
         prefs.edit().remove("token").remove("user_id").remove("email").remove("name").apply();
     }
 
-    // Cài đặt chỉ lưu trên máy (backend chưa có)
+    // mấy cài đặt này chỉ lưu trên máy vì backend chưa làm
     public int dailyGoal() { return prefs.getInt("daily_goal", 20); }
     public void setDailyGoal(int n) { prefs.edit().putInt("daily_goal", n).apply(); }
     public boolean reminderOn() { return prefs.getBoolean("reminder", true); }
     public void setReminder(boolean on) { prefs.edit().putBoolean("reminder", on).apply(); }
 
-    /** Giọng phát âm tiếng Anh (US/UK). */
+    // giọng đọc US hoặc UK
     public Accent accent() { return Accent.from(prefs.getString("accent", Accent.US.name())); }
     public void setAccent(Accent a) { prefs.edit().putString("accent", a.name()).apply(); }
 
-    /** Chế độ sáng/tối: giá trị của AppCompatDelegate.MODE_NIGHT_* (mặc định: theo hệ thống). */
+    // chế độ sáng / tối, mặc định là theo máy
     public int nightMode() { return prefs.getInt("night_mode", -1); }
     public void setNightMode(int mode) { prefs.edit().putInt("night_mode", mode).apply(); }
 }

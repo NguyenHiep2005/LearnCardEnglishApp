@@ -10,20 +10,17 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-/** Tiện ích chung cho giao diện tràn viền (edge-to-edge, bắt buộc từ Android 15). */
+// các hàm hỗ trợ giao diện tràn viền (android 15 bắt buộc)
 public final class UiUtils {
     private UiUtils() {}
 
-    /**
-     * Thêm padding bằng chiều cao thanh trạng thái / thanh điều hướng vào view.
-     * Trái/phải luôn được cộng (khi xoay ngang, thanh điều hướng hoặc tai thỏ nằm ở cạnh bên;
-     * khi dọc thì bằng 0).
-     */
+    // thêm padding cho view để không bị thanh trạng thái / thanh điều hướng che
+    // trái phải cũng cộng vào vì xoay ngang thì tai thỏ nằm bên cạnh
     public static void applyInsets(View view, boolean top, boolean bottom) {
         applyInsets(view, top, bottom, true);
     }
 
-    /** Như trên, nhưng có thể bỏ phần trái/phải (khi các view con tự chừa lề bên). */
+    // giống hàm trên nhưng có thể không cộng trái phải
     public static void applyInsets(View view, boolean top, boolean bottom, boolean sides) {
         final int l = view.getPaddingLeft(), t = view.getPaddingTop(),
                 r = view.getPaddingRight(), b = view.getPaddingBottom();
@@ -38,13 +35,13 @@ public final class UiUtils {
         ViewCompat.requestApplyInsets(view);
     }
 
-    /** true = biểu tượng thanh trạng thái màu tối (nền sáng). */
+    // true thì icon thanh trạng thái màu tối
     public static void lightStatusBar(Activity activity, boolean light) {
         WindowCompat.getInsetsController(activity.getWindow(), activity.getWindow().getDecorView())
                 .setAppearanceLightStatusBars(light && !isNight(activity));
     }
 
-    /** App đang hiển thị giao diện tối? */
+    // check xem có đang dùng giao diện tối không
     public static boolean isNight(Context ctx) {
         return (ctx.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;

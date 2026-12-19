@@ -22,7 +22,7 @@ import com.example.myapplication.ui.quiz.QuizGenerator.Question;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
-/** Màn trắc nghiệm: chỉ vẽ theo QuizViewModel.State và chuyển thao tác cho ViewModel. */
+// màn trắc nghiệm, chỉ hiện giao diện, xử lý nằm ở ViewModel
 public class QuizActivity extends AppCompatActivity {
 
     private static final String EXTRA_DECK_ID = "deck_id";
@@ -39,7 +39,7 @@ public class QuizActivity extends AppCompatActivity {
     private MaterialButton btnNext;
     private TextView tvAsk, tvPrompt, tvPhonetic, tvScore;
     private LinearProgressIndicator progress;
-    /** Câu đang hiển thị: đổi câu thì cuộn lên đầu. */
+    // câu đang hiện, sang câu mới thì cuộn lên đầu
     private Question shown;
 
     @Override
@@ -104,7 +104,7 @@ public class QuizActivity extends AppCompatActivity {
         }
         tvAsk.setText(q.askMeaning ? R.string.quiz_ask_meaning : R.string.quiz_ask_word);
         tvPrompt.setText(q.prompt());
-        // Hiện phiên âm / nút đọc chỉ khi đề là từ tiếng Anh (không lộ đáp án)
+        // chỉ hiện phiên âm với nút đọc khi đề là từ tiếng anh
         boolean showWord = q.askMeaning;
         String phon = q.card.phonetic;
         tvPhonetic.setVisibility(showWord && !TextUtils.isEmpty(phon) ? View.VISIBLE : View.GONE);
@@ -129,7 +129,7 @@ public class QuizActivity extends AppCompatActivity {
     private void paint(MaterialButton b, @ColorRes int bg, @ColorRes int stroke) {
         b.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, bg)));
         b.setStrokeColor(ColorStateList.valueOf(ContextCompat.getColor(this, stroke)));
-        // Nút bị vô hiệu hóa sẽ làm mờ chữ; giữ màu chữ rõ để đọc lại đáp án
+        // nút bị disable thì chữ bị mờ nên set lại màu chữ
         b.setTextColor(ContextCompat.getColor(this, R.color.ink));
     }
 

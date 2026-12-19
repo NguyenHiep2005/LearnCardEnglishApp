@@ -20,10 +20,8 @@ import com.example.myapplication.ui.auth.LoginActivity;
 
 import retrofit2.Response;
 
-/**
- * Chạy mỗi ngày một lần (khoảng 20:00). Hỏi /stats để viết lời nhắc cụ thể;
- * nếu hôm nay đã ôn và không còn thẻ đến hạn thì không làm phiền.
- */
+// chạy mỗi ngày 1 lần tầm 20h, gọi api stats để viết câu nhắc
+// hôm nay học xong rồi và không còn thẻ đến hạn thì không nhắc
 public class ReminderWorker extends Worker {
 
     private static final int NOTIFICATION_ID = 1001;
@@ -45,9 +43,9 @@ public class ReminderWorker extends Worker {
             Response<StatsOut> res = ApiClient.get(ctx).stats().execute();
             if (res.isSuccessful()) stats = res.body();
         } catch (Exception ignored) {
-            // Mất mạng / server tắt: vẫn nhắc bằng câu chung chung
+            // mất mạng hoặc server lỗi thì vẫn nhắc câu bình thường
         }
-        if (!session.isLoggedIn()) return Result.success(); // token vừa hết hạn
+        if (!session.isLoggedIn()) return Result.success(); // token hết hạn
 
         String text;
         if (stats == null) {
@@ -55,7 +53,7 @@ public class ReminderWorker extends Worker {
         } else if (stats.cardsDueToday > 0) {
             text = ctx.getString(R.string.reminder_due, stats.cardsDueToday);
         } else if (stats.reviewsToday > 0) {
-            return Result.success(); // hôm nay đã học xong
+            return Result.success(); // hôm nay học xong rồi
         } else if (stats.currentStreak > 0) {
             text = ctx.getString(R.string.reminder_streak, stats.currentStreak);
         } else {
@@ -65,10 +63,10 @@ public class ReminderWorker extends Worker {
         return Result.success();
     }
 
-    @SuppressLint("MissingPermission") // đã kiểm tra bằng ReminderScheduler.hasPermission
+    @SuppressLint("MissingPermission") // đã check quyền ở ReminderScheduler rồi
     private static void show(Context ctx, String text) {
         ReminderScheduler.createChannel(ctx);
-        Intent open = new Intent(ctx, LoginActivity.class) // tự chuyển sang màn hình chính nếu đã đăng nhập
+        Intent open = new Intent(ctx, LoginActivity.class) // đã đăng nhập thì tự vào màn chính
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         PendingIntent pi = PendingIntent.getActivity(ctx, 0, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

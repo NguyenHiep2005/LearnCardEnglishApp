@@ -14,7 +14,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.example.myapplication.data.SessionManager;
 
-/** Application: thiết lập chung cho mọi màn hình. */
+// class Application, cài đặt chung cho cả app
 public class LearnCardApp extends Application {
 
     @Override
@@ -35,10 +35,8 @@ public class LearnCardApp extends Application {
         });
     }
 
-    /**
-     * Màn hình ngang rất thấp, nên ẩn thanh trạng thái để nhường chỗ cho nội dung
-     * (vuốt từ mép trên để hiện tạm). Xoay ngang/dọc tạo lại activity nên gọi lại ở đây là đủ.
-     */
+    // khi xoay ngang thì màn hình thấp nên ẩn thanh trạng thái đi
+    // xoay màn hình thì activity tạo lại nên gọi ở đây là được
     private static void hideStatusBarInLandscape(Activity a) {
         if (a.getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE) return;
         WindowInsetsControllerCompat c =

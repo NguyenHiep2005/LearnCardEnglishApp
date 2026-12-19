@@ -12,7 +12,7 @@ import com.example.myapplication.ui.common.BaseViewModel;
 import com.example.myapplication.ui.common.Event;
 import com.example.myapplication.ui.common.FieldError;
 
-/** Đăng nhập và đăng ký: kiểm tra dữ liệu nhập, gọi API, báo kết quả. */
+// xử lý đăng nhập, đăng ký: check dữ liệu nhập rồi gọi api
 public class AuthViewModel extends BaseViewModel {
 
     public enum Field { NAME, EMAIL, PASSWORD, CONFIRM }
@@ -25,7 +25,7 @@ public class AuthViewModel extends BaseViewModel {
 
     public LiveData<Boolean> getLoading() { return loading; }
     public LiveData<Event<FieldError<Field>>> getFieldError() { return fieldError; }
-    /** Phát khi đăng nhập/đăng ký thành công -> UI chuyển sang trang chủ. */
+    // đăng nhập / đăng ký thành công thì báo để chuyển sang trang chủ
     public LiveData<Event<Boolean>> getLoggedIn() { return loggedIn; }
 
     public boolean hasSession() { return session.isLoggedIn(); }
@@ -55,7 +55,7 @@ public class AuthViewModel extends BaseViewModel {
         run(repo.register(name, email, password), r -> {
             loading.setValue(false);
             if (r.isSuccess()) loggedIn.setValue(new Event<>(true));
-            else if (r.code == 409) error(Field.EMAIL, r.error); // email đã được dùng
+            else if (r.code == 409) error(Field.EMAIL, r.error); // email đã có người dùng
             else toast(r.error);
         });
     }

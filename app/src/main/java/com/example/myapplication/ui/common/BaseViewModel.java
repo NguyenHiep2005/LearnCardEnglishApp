@@ -17,10 +17,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/**
- * Lớp cha của mọi ViewModel: giữ Repository, SessionManager và kênh thông báo (toast).
- * ViewModel sống qua việc xoay màn hình, nên lệnh gọi API đang chạy không bị mất.
- */
+// class cha cho các ViewModel, có sẵn Repository, SessionManager và toast
+// xoay màn hình thì ViewModel không bị mất nên api đang gọi vẫn chạy tiếp
 public abstract class BaseViewModel extends AndroidViewModel {
 
     protected final Repository repo;
@@ -34,17 +32,15 @@ public abstract class BaseViewModel extends AndroidViewModel {
         session = SessionManager.get(app);
     }
 
-    /** Thông báo ngắn cho người dùng (UI hiện bằng Toast). */
+    // thông báo hiện ra bằng Toast
     public LiveData<Event<String>> getMessage() { return message; }
 
     protected void toast(String text) { message.setValue(new Event<>(text)); }
     protected void toast(@StringRes int res) { toast(getApplication().getString(res)); }
     protected String str(@StringRes int res, Object... args) { return getApplication().getString(res, args); }
 
-    /**
-     * Chạy một lệnh gọi Repository và nhận kết quả cuối (SUCCESS/ERROR) đúng một lần.
-     * Bỏ đăng ký khi xong, hoặc khi ViewModel bị hủy.
-     */
+    // gọi api rồi lấy kết quả cuối cùng (thành công hoặc lỗi) 1 lần
+    // xong thì bỏ theo dõi luôn
     protected <T> void run(LiveData<Result<T>> source, Consumer<Result<T>> onDone) {
         Observer<Result<T>> observer = new Observer<Result<T>>() {
             @Override

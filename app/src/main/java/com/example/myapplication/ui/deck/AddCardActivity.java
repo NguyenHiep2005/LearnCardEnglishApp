@@ -21,12 +21,12 @@ import com.example.myapplication.ui.common.Speaker;
 import com.example.myapplication.ui.common.UiUtils;
 import com.google.android.material.textfield.TextInputLayout;
 
-/** Thêm từ hoặc sửa từ, có thẻ xem trước cập nhật khi gõ. */
+// màn thêm / sửa từ, có thẻ xem trước thay đổi khi gõ
 public class AddCardActivity extends AppCompatActivity {
 
     private static final String EXTRA_CARD_ID = "card_id";
 
-    /** card = null để thêm mới. */
+    // card null là thêm mới
     public static void open(Context ctx, int deckId, @Nullable CardOut card) {
         Intent i = new Intent(ctx, AddCardActivity.class)
                 .putExtra(DeckDetailActivity.EXTRA_DECK_ID, deckId);
@@ -72,7 +72,7 @@ public class AddCardActivity extends AppCompatActivity {
         if (vm.isEdit()) {
             ((TextView) findViewById(R.id.tvScreenTitle)).setText(R.string.edit_card_title);
             btnSaveNext.setVisibility(View.GONE);
-            if (savedInstanceState == null) { // xoay màn hình thì giữ nội dung đang sửa
+            if (savedInstanceState == null) { // xoay màn hình thì giữ lại nội dung đang nhập
                 tilWord.getEditText().setText(in.getStringExtra("word"));
                 tilPhonetic.getEditText().setText(in.getStringExtra("phonetic"));
                 tilMeaning.getEditText().setText(in.getStringExtra("meaning"));

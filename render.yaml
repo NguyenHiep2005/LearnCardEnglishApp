@@ -1,0 +1,19 @@
+# Render Blueprint: Dashboard → New → Blueprint → chọn repo này.
+# Database dùng Neon (miễn phí, không hết hạn), nên DATABASE_URL điền tay khi tạo.
+services:
+  - type: web
+    name: learncard-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # Mỗi lần deploy tự chạy migration rồi mới bật server
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.7"
+      - key: DATABASE_URL
+        sync: false          # Render hỏi giá trị khi tạo: dán connection string của Neon
+      - key: SECRET_KEY
+        generateValue: true  # Render tự sinh chuỗi ngẫu nhiên

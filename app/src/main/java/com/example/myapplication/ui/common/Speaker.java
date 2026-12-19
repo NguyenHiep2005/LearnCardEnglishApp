@@ -16,10 +16,8 @@ import com.example.myapplication.data.model.Accent;
 import java.util.Locale;
 import java.util.Set;
 
-/**
- * Phát âm từ tiếng Anh bằng TextToSpeech của máy, theo giọng US/UK người dùng đã chọn.
- * Gắn với vòng đời màn hình: tự giải phóng khi màn hình bị hủy.
- */
+// đọc từ tiếng anh bằng TextToSpeech, giọng US hoặc UK tùy người dùng chọn
+// thoát màn hình thì tự giải phóng
 public final class Speaker implements DefaultLifecycleObserver {
 
     private final Context ctx;
@@ -27,7 +25,7 @@ public final class Speaker implements DefaultLifecycleObserver {
     private boolean ready;
     private String pendingText;
     private Accent pendingAccent;
-    private Accent warned; // chỉ báo "đang tải giọng" một lần mỗi màn hình
+    private Accent warned; // chỉ báo đang tải giọng 1 lần thôi
 
     public Speaker(Context ctx, LifecycleOwner owner) {
         this.ctx = ctx;
@@ -43,14 +41,14 @@ public final class Speaker implements DefaultLifecycleObserver {
         });
     }
 
-    /** Đọc bằng giọng đã chọn trong Cá nhân. */
+    // đọc bằng giọng đã chọn trong phần Cá nhân
     public void speak(String text) {
         speak(text, SessionManager.get(ctx).accent());
     }
 
     public void speak(String text, Accent accent) {
         if (text == null || text.trim().isEmpty()) return;
-        if (!ready) {             // bộ đọc chưa khởi động xong: đọc ngay khi sẵn sàng
+        if (!ready) {             // chưa khởi động xong thì đợi xong rồi đọc
             pendingText = text;
             pendingAccent = accent;
             return;
@@ -60,8 +58,8 @@ public final class Speaker implements DefaultLifecycleObserver {
             toast(ctx.getString(R.string.voice_missing, accent.name()));
             return;
         }
-        // setLanguage có thể "thành công" nhưng lặng lẽ dùng giọng nước khác khi dữ liệu giọng
-        // chưa tải về -> tự chọn đúng giọng của vùng đó, nếu chưa có thì báo cho người dùng.
+        // máy chưa tải giọng thì setLanguage vẫn chạy nhưng đọc sai giọng
+        // nên phải tự tìm đúng giọng, không có thì báo cho người dùng
         Voice v = bestVoice(accent.locale);
         if (v != null) {
             tts.setVoice(v);
@@ -72,12 +70,12 @@ public final class Speaker implements DefaultLifecycleObserver {
         tts.speak(text.trim(), TextToSpeech.QUEUE_FLUSH, null, "learncard");
     }
 
-    /** Giọng đã cài sẵn trên máy, đúng vùng (US/UK), ưu tiên chạy offline và chất lượng cao. */
+    // tìm giọng có sẵn trên máy đúng US/UK, ưu tiên offline và chất lượng cao
     private Voice bestVoice(Locale locale) {
         Set<Voice> voices;
         try {
             voices = tts.getVoices();
-        } catch (RuntimeException e) {   // vài engine cũ ném lỗi ở đây
+        } catch (RuntimeException e) {   // 1 số máy cũ bị lỗi chỗ này
             return null;
         }
         if (voices == null) return null;

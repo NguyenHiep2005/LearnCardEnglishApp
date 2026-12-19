@@ -18,7 +18,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-/** Thống kê: chuyển StatsOut thành dữ liệu sẵn để vẽ (nhãn ngày, %, trung bình). */
+// xử lý dữ liệu thống kê để vẽ lên màn hình
 public class StatsViewModel extends BaseViewModel {
 
     private static final String[] DAYS = {"CN", "T2", "T3", "T4", "T5", "T6", "T7"};
@@ -35,9 +35,9 @@ public class StatsViewModel extends BaseViewModel {
 
     public static class StatsState {
         public int streak, best, totalReviews, avgPerDay, learned, due, deckCount;
-        /** null = chưa ôn lần nào trong 30 ngày. */
+        // null là 30 ngày chưa ôn lần nào
         public Integer retentionPercent;
-        /** 7 ngày gần nhất, phần tử cuối là hôm nay. */
+        // 7 ngày gần nhất, cuối cùng là hôm nay
         public final List<DayBar> days = new ArrayList<>();
         public int maxCount = 1;
     }
@@ -78,7 +78,7 @@ public class StatsViewModel extends BaseViewModel {
         return st;
     }
 
-    /** "2026-12-16" -> "T4" */
+    // đổi ngày thành thứ, vd 2026-12-16 thành T4
     private static String dayLabel(String isoDate) {
         try {
             Calendar c = Calendar.getInstance();

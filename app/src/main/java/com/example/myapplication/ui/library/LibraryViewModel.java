@@ -15,7 +15,7 @@ import com.example.myapplication.ui.common.Event;
 
 import java.util.List;
 
-/** Thư viện: tìm kiếm (có debounce), lọc theo phạm vi, tạo bộ thẻ. */
+// thư viện: tìm kiếm, lọc, tạo bộ thẻ
 public class LibraryViewModel extends BaseViewModel {
 
     private static final long DEBOUNCE_MS = 300;
@@ -30,15 +30,15 @@ public class LibraryViewModel extends BaseViewModel {
 
     public LibraryViewModel(@NonNull Application app) { super(app); }
 
-    /** Danh sách bộ thẻ kèm trạng thái tải / lỗi. */
+    // danh sách bộ thẻ
     public LiveData<Result<List<DeckOut>>> getDecks() { return decks; }
-    /** Phát id bộ vừa tạo để UI mở màn chi tiết. */
+    // id bộ vừa tạo để mở màn chi tiết
     public LiveData<Event<Integer>> getOpenDeck() { return openDeck; }
 
     public boolean hasQuery() { return query != null && !query.isEmpty(); }
     public String scope() { return scope; }
 
-    /** Gõ tìm kiếm: đợi 300 ms sau phím cuối rồi mới gọi API. */
+    // gõ xong đợi 300ms mới gọi api
     public void setQuery(String q) {
         if (q.equals(query)) return;
         query = q;
@@ -46,14 +46,14 @@ public class LibraryViewModel extends BaseViewModel {
         handler.postDelayed(refreshTask, DEBOUNCE_MS);
     }
 
-    /** scope: all | mine | public */
+    // scope có 3 loại: all, mine, public
     public void setScope(String s) {
         if (s.equals(scope)) return;
         scope = s;
         refresh();
     }
 
-    /** GET /decks?q=&scope= ; bỏ qua kết quả của lần tìm cũ nếu đã có lần mới hơn. */
+    // gọi api tìm bộ thẻ, có lần tìm mới hơn thì bỏ kết quả cũ
     public void refresh() {
         handler.removeCallbacks(refreshTask);
         int id = ++requestId;

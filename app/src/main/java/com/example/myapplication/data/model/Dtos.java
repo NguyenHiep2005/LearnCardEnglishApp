@@ -4,11 +4,11 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/** Dữ liệu vào/ra của API, khớp với backend/app/schemas.py. */
+// các class nhận/gửi dữ liệu với api, đặt giống bên backend
 public final class Dtos {
     private Dtos() {}
 
-    // ---------- Auth ----------
+    // ===== đăng nhập / đăng ký =====
     public static class LoginIn {
         public String email, password;
         public LoginIn(String email, String password) { this.email = email; this.password = password; }
@@ -61,7 +61,7 @@ public final class Dtos {
         }
     }
 
-    // ---------- Bộ thẻ ----------
+    // ===== bộ thẻ =====
     public static class DeckIn {
         public String title, description;
         @SerializedName("is_public") public boolean isPublic;
@@ -81,10 +81,10 @@ public final class Dtos {
         @SerializedName("due_count") public int dueCount;
         @SerializedName("new_count") public int newCount;
 
-        /** Số thẻ đã học ít nhất một lần. */
+        // số thẻ đã học rồi
         public int learned() { return cardCount - newCount; }
 
-        /** % thẻ đã học, 0–100. */
+        // phần trăm thẻ đã học (0 - 100)
         public int progress() { return cardCount == 0 ? 0 : learned() * 100 / cardCount; }
 
         public String initial() {
@@ -92,7 +92,7 @@ public final class Dtos {
         }
     }
 
-    // ---------- Từ vựng ----------
+    // ===== từ vựng =====
     public static class CardIn {
         public String word, meaning, phonetic, example;
         public CardIn(String word, String meaning, String phonetic, String example) {
@@ -106,7 +106,7 @@ public final class Dtos {
         public String word, meaning, phonetic, example;
     }
 
-    // ---------- Học ----------
+    // ===== học =====
     public static class StudyCard extends CardOut {
         @SerializedName("is_new") public boolean isNew;
         public int repetitions;
@@ -139,9 +139,9 @@ public final class Dtos {
         @SerializedName("longest_streak") public int longestStreak;
     }
 
-    // ---------- Thống kê ----------
+    // ===== thống kê =====
     public static class DailyCount {
-        public String date; // yyyy-MM-dd
+        public String date; // dạng yyyy-MM-dd
         public int count;
     }
 
@@ -151,7 +151,7 @@ public final class Dtos {
         @SerializedName("longest_streak") public int longestStreak;
         @SerializedName("reviews_today") public int reviewsToday;
         @SerializedName("total_reviews") public int totalReviews;
-        @SerializedName("retention_rate") public Double retentionRate; // null nếu chưa ôn
+        @SerializedName("retention_rate") public Double retentionRate; // chưa ôn thì null
         @SerializedName("cards_learned") public int cardsLearned;
         @SerializedName("cards_due_today") public int cardsDueToday;
         @SerializedName("deck_count") public int deckCount;

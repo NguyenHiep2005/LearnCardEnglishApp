@@ -20,17 +20,17 @@ import com.example.myapplication.data.SessionManager;
 import java.util.Calendar;
 import java.util.concurrent.TimeUnit;
 
-/** Đặt / hủy lịch nhắc học hằng ngày bằng WorkManager. */
+// đặt / hủy nhắc học mỗi ngày bằng WorkManager
 public final class ReminderScheduler {
 
     static final String CHANNEL_ID = "daily_reminder";
     private static final String WORK_NAME = "daily_reminder";
-    /** Giờ nhắc mặc định (theo giờ máy). */
+    // giờ nhắc mặc định
     public static final int HOUR = 20;
 
     private ReminderScheduler() {}
 
-    /** Bật nhắc nếu đã đăng nhập và người dùng chưa tắt; ngược lại hủy. Gọi được nhiều lần. */
+    // đã đăng nhập và đang bật nhắc thì đặt lịch, không thì hủy
     public static void sync(Context ctx) {
         SessionManager s = SessionManager.get(ctx);
         if (s.isLoggedIn() && s.reminderOn()) schedule(ctx);
@@ -39,13 +39,13 @@ public final class ReminderScheduler {
 
     private static void schedule(Context ctx) {
         createChannel(ctx);
-        // Mạng không bắt buộc: không gọi được /stats thì vẫn nhắc bằng câu chung chung.
+        // không cần mạng, không gọi được api thì vẫn nhắc bình thường
         PeriodicWorkRequest req = new PeriodicWorkRequest.Builder(ReminderWorker.class, 1, TimeUnit.DAYS)
                 .setInitialDelay(delayUntilNext(HOUR), TimeUnit.MILLISECONDS)
                 .setConstraints(new Constraints.Builder()
                         .setRequiredNetworkType(NetworkType.NOT_REQUIRED).build())
                 .build();
-        // KEEP: mở app nhiều lần không làm lệch giờ nhắc đã đặt.
+        // dùng KEEP để mở app nhiều lần không bị đặt lại giờ
         WorkManager.getInstance(ctx).enqueueUniquePeriodicWork(
                 WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, req);
     }
@@ -54,7 +54,7 @@ public final class ReminderScheduler {
         WorkManager.getInstance(ctx).cancelUniqueWork(WORK_NAME);
     }
 
-    /** Số mili giây từ bây giờ đến lần kế tiếp đồng hồ chỉ hour:00. */
+    // tính số mili giây từ bây giờ tới giờ nhắc tiếp theo
     static long delayUntilNext(int hour) {
         Calendar now = Calendar.getInstance();
         Calendar next = (Calendar) now.clone();
@@ -66,7 +66,7 @@ public final class ReminderScheduler {
         return next.getTimeInMillis() - now.getTimeInMillis();
     }
 
-    /** Android 13+ cần quyền POST_NOTIFICATIONS; bản cũ hơn luôn được phép. */
+    // android 13 trở lên phải xin quyền thông báo, máy cũ thì không cần
     public static boolean hasPermission(Context ctx) {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
                 || ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS)

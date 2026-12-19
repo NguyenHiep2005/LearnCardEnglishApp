@@ -18,10 +18,8 @@ import com.example.myapplication.ui.common.UiUtils;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 
-/**
- * Màn ôn tập: chỉ vẽ theo StudyViewModel.State và chuyển thao tác cho ViewModel.
- * Hiệu ứng lật thẻ và phát âm (Speaker) là việc của giao diện nên nằm ở đây.
- */
+// màn ôn tập, chỉ hiện giao diện, xử lý nằm ở ViewModel
+// phần lật thẻ với đọc từ thì để ở đây
 public class StudyActivity extends AppCompatActivity {
 
     private static final String EXTRA_DECK_ID = "deck_id";
@@ -41,7 +39,7 @@ public class StudyActivity extends AppCompatActivity {
     private TextView tvCounter, tvWord, tvPhonetic, tvBackWord, tvMeaning, tvExample;
     private LinearProgressIndicator progress;
     private Speaker speaker;
-    /** Thẻ và mặt đang hiển thị, để biết khi nào cần chạy hiệu ứng lật. */
+    // thẻ và mặt đang hiện, để biết lúc nào cần lật
     private int shownCardId = -1;
     private int shownPosition = -1;
     private boolean shownFlipped = false;
@@ -131,7 +129,7 @@ public class StudyActivity extends AppCompatActivity {
             bindCard(s.card);
             showFace(s.flipped, false);
         } else if (s.flipped && !shownFlipped) {
-            showFace(true, true); // người dùng vừa lật -> chạy hiệu ứng
+            showFace(true, true); // người dùng bấm lật thì chạy hiệu ứng
         }
         shownCardId = s.card.id;
         shownPosition = s.position;
@@ -156,7 +154,7 @@ public class StudyActivity extends AppCompatActivity {
         tvExample.setText(c.example == null || c.example.isEmpty() ? "" : "“" + c.example + "”");
     }
 
-    /** Hiện mặt trước/sau; animate = lật theo trục Y (trước quay tới 90°, sau quay từ -90° về 0). */
+    // hiện mặt trước / sau, animate = true thì có hiệu ứng lật
     private void showFace(boolean back, boolean animate) {
         cardFront.animate().cancel();
         cardBack.animate().cancel();

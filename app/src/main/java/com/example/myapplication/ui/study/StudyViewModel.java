@@ -14,10 +14,8 @@ import com.example.myapplication.ui.common.Event;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Phiên ôn tập. Giữ hàng đợi thẻ, vị trí, số đếm; gửi đánh giá lên server.
- * Vì nằm trong ViewModel, xoay màn hình giữa phiên không làm mất tiến độ.
- */
+// phiên ôn tập: lưu danh sách thẻ, vị trí, số đếm và gửi đánh giá lên server
+// để trong ViewModel nên xoay màn hình không bị mất
 public class StudyViewModel extends BaseViewModel {
 
     public static final String[] RATINGS = {"again", "hard", "good", "easy"};
@@ -25,13 +23,13 @@ public class StudyViewModel extends BaseViewModel {
 
     public enum Phase { LOADING, CARD, DONE, EMPTY }
 
-    /** Toàn bộ những gì màn hình cần để vẽ. */
+    // dữ liệu để vẽ màn hình
     public static class State {
         public Phase phase = Phase.LOADING;
         public StudyCard card;
         public int position, total;   // position bắt đầu từ 0
         public boolean flipped, sending;
-        public int[] intervals = new int[RATINGS.length]; // số ngày tới lần ôn sau cho từng nút
+        public int[] intervals = new int[RATINGS.length]; // số ngày tới lần ôn sau của từng nút
         public int reviewed, good, again;
     }
 
@@ -45,10 +43,10 @@ public class StudyViewModel extends BaseViewModel {
     public StudyViewModel(@NonNull Application app) { super(app); }
 
     public LiveData<State> getState() { return state; }
-    /** Lỗi tải phiên -> UI báo lỗi và đóng màn hình. */
+    // lỗi tải thì báo lỗi rồi đóng màn hình
     public LiveData<Event<String>> getFatal() { return fatal; }
 
-    /** Chỉ tải ở lần đầu; khi xoay màn hình, phiên đang dở được giữ nguyên. */
+    // chỉ tải lần đầu, xoay màn hình thì giữ nguyên
     public void start(int deckId) {
         if (state.getValue() != null) return;
         this.deckId = deckId;
@@ -93,14 +91,14 @@ public class StudyViewModel extends BaseViewModel {
         run(repo.review(c.id, rating), r -> {
             sending = false;
             if (r.isError()) {
-                toast(r.error); // giữ nguyên thẻ để thử lại
+                toast(r.error); // giữ thẻ lại để thử lại
                 emit();
                 return;
             }
             reviewed++;
             if (rating.equals("again")) {
                 again++;
-                // Quên -> gặp lại cuối phiên với tiến độ mới từ server
+                // chọn quên thì cho thẻ xuống cuối để học lại
                 c.repetitions = r.data.repetitions;
                 c.intervalDays = r.data.intervalDays;
                 c.easeFactor = r.data.easeFactor;

@@ -92,7 +92,7 @@ public class LibraryFragment extends Fragment {
         progress.setVisibility(r.isLoading() ? View.VISIBLE : View.GONE);
         if (r.isLoading()) return;
         if (r.isError()) {
-            // Mất mạng / lỗi server: báo lỗi và cho chạm để tải lại
+            // mất mạng / lỗi server thì báo lỗi, bấm để tải lại
             adapter.submit(null);
             tvEmpty.setText(r.error + "\n" + getString(R.string.tap_to_retry));
             tvEmpty.setOnClickListener(x -> vm.refresh());

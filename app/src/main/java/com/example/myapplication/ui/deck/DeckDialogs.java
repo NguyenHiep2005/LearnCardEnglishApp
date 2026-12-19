@@ -13,13 +13,13 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.textfield.TextInputLayout;
 
-/** Hộp thoại nhập thông tin bộ thẻ. Chỉ là giao diện: dữ liệu trả qua callback cho ViewModel xử lý. */
+// dialog nhập thông tin bộ thẻ, nhập xong trả về qua callback
 public final class DeckDialogs {
     private DeckDialogs() {}
 
     public interface OnSubmit { void onSubmit(String title, String description, boolean isPublic); }
 
-    /** existing = null để tạo mới. */
+    // existing null là tạo mới
     public static void showDeckForm(Context ctx, @Nullable DeckOut existing, OnSubmit onSubmit) {
         View form = LayoutInflater.from(ctx).inflate(R.layout.dialog_new_deck, null);
         TextInputLayout tilName = form.findViewById(R.id.tilDeckName);
