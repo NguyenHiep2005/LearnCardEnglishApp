@@ -141,18 +141,18 @@ def schedule(repetitions: int, interval_days: int, ease: float, rating: str):
 
 **Streak:** học lần đầu trong ngày: nếu `last_study_date` là hôm qua thì +1, ngược lại đặt bằng 1. Khi hiển thị, nếu ngày học cuối cũ hơn hôm qua thì trả về 0.
 
-## 7. Lộ trình
+## 7. Tài khoản dùng thử
 
-| GĐ | Công việc | Xong khi |
+| Tài khoản | Mật khẩu | Ghi chú |
 |---|---|---|
-| 0 | Học Java cơ bản, Python cơ bản, SQL (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `JOIN`) | Tự viết được truy vấn 2 bảng |
-| 1 | Rà Figma, chốt database và API | Có sơ đồ và danh sách endpoint |
-| 2 | FastAPI + PostgreSQL: đăng ký, đăng nhập | Thử được trên `/docs` |
-| 3 | API CRUD bộ thẻ, từ, tìm kiếm | Thử được trên `/docs` |
-| 4 | Giao diện Android với dữ liệu giả | Bấm qua được mọi màn hình |
-| 5 | Nối app với API | Đăng nhập và CRUD chạy thật |
-| 6 | Lật thẻ, lịch ôn, streak, thống kê | Đủ MVP |
-| 7 | Kiểm thử, chức năng mở rộng, báo cáo | Demo được |
+| an.bui1@seed.example.com | `123456` | Account User |
+| demo@learncard.app | demo123 | Account Admin |
+
+> Database mới tạo thì **chưa có** tài khoản nào. Phải chạy các lệnh seed ở trên trước.
+
+**Thử API bằng trình duyệt:** mở `/docs` → gọi `POST /auth/login` → chép `access_token` → bấm **Authorize** (góc phải trên) → dán token vào. Sau đó gọi được mọi API.
+
+---
 
 ## 8. Chạy thử
 
