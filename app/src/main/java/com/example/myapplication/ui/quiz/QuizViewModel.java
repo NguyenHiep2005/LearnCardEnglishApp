@@ -17,17 +17,17 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-/** Trắc nghiệm một bộ thẻ: tải từ, sinh câu hỏi, chấm điểm. Không gửi gì lên server. */
+// trắc nghiệm: tải từ, tạo câu hỏi, chấm điểm (không gửi lên server)
 public class QuizViewModel extends BaseViewModel {
 
     public static final int QUESTIONS = 10;
 
-    /** Ảnh chụp trạng thái để Activity vẽ lại (kể cả sau khi xoay màn hình). */
+    // trạng thái màn hình để vẽ lại
     public static final class State {
         public final boolean loading;
-        public final Question question; // null khi đang tải hoặc đã xong
+        public final Question question; // null khi đang tải hoặc làm xong
         public final int index, total, score;
-        /** Lựa chọn của người dùng cho câu hiện tại, -1 nếu chưa chọn. */
+        // đáp án người dùng chọn, -1 là chưa chọn
         public final int selected;
         public final boolean finished;
         public final List<Question> wrong;
@@ -59,10 +59,10 @@ public class QuizViewModel extends BaseViewModel {
     public QuizViewModel(@NonNull Application app) { super(app); }
 
     public LiveData<State> getState() { return state; }
-    /** Không làm được trắc nghiệm (lỗi tải / quá ít từ) -> đóng màn hình. */
+    // lỗi hoặc ít từ quá thì đóng màn hình
     public LiveData<Event<Boolean>> getClose() { return close; }
 
-    /** Gọi trong onCreate; chỉ tải lần đầu, xoay màn hình thì giữ nguyên bài đang làm. */
+    // gọi trong onCreate, chỉ tải lần đầu, xoay màn hình thì giữ bài đang làm
     public void start(int id) {
         if (deckId == id) return;
         deckId = id;

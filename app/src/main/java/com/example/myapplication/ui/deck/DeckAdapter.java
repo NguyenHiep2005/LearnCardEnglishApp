@@ -20,7 +20,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Adapter bộ thẻ, dùng chung cho dạng cuộn ngang (Trang chủ) và lưới (Thư viện). */
+// adapter bộ thẻ, dùng cho cả list ngang ở Trang chủ và dạng lưới ở Thư viện
 public class DeckAdapter extends RecyclerView.Adapter<DeckAdapter.VH> {
 
     public interface OnDeckClick { void onClick(DeckOut deck); }
@@ -61,13 +61,13 @@ public class DeckAdapter extends RecyclerView.Adapter<DeckAdapter.VH> {
         h.progress.setProgress(d.progress());
 
         if (h.band != null) {
-            // Dạng lưới: dải màu nhạt phía trên, chữ cái màu đậm
+            // dạng lưới: phía trên màu nhạt, chữ màu đậm
             h.band.setBackgroundTintList(ColorStateList.valueOf(soft));
             h.initial.setTextColor(color);
             h.progress.setIndicatorColor(color);
             h.progress.setTrackColor(soft);
         } else {
-            // Dạng cuộn ngang: nền thẻ màu đậm
+            // dạng ngang: nền màu đậm
             h.initial.setBackgroundTintList(ColorStateList.valueOf(0x33FFFFFF));
             ((MaterialCardView) h.itemView).setCardBackgroundColor(color);
         }

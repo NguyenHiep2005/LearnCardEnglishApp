@@ -15,7 +15,7 @@ import com.example.myapplication.reminder.ReminderScheduler;
 import com.example.myapplication.ui.common.BaseViewModel;
 import com.example.myapplication.ui.common.Event;
 
-/** Cá nhân: thông tin người dùng, số liệu tóm tắt, cài đặt, đổi tên/mật khẩu, đăng xuất. */
+// trang cá nhân: thông tin, cài đặt, đổi tên / mật khẩu, đăng xuất
 public class ProfileViewModel extends BaseViewModel {
 
     public static final int[] GOALS = {10, 20, 30, 50};
@@ -55,7 +55,7 @@ public class ProfileViewModel extends BaseViewModel {
         run(repo.stats(), r -> { if (r.isSuccess()) stats.setValue(r.data); });
     }
 
-    // Mục tiêu và nhắc học: backend chưa có nên lưu trên máy
+    // mục tiêu với nhắc học lưu trên máy vì backend chưa có
     public void setDailyGoal(int goal) {
         session.setDailyGoal(goal);
         dailyGoal.setValue(goal);
@@ -67,14 +67,14 @@ public class ProfileViewModel extends BaseViewModel {
         ReminderScheduler.sync(getApplication());
     }
 
-    /** Bật/tắt chế độ tối: lưu lại rồi áp dụng cho toàn app (các màn hình tự vẽ lại). */
+    // bật / tắt chế độ tối rồi áp dụng cho cả app
     public void setDarkMode(boolean on) {
         int mode = on ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO;
         session.setNightMode(mode);
         AppCompatDelegate.setDefaultNightMode(mode);
     }
 
-    /** PUT /auth/me */
+    // đổi tên
     public void updateName(String newName) {
         if (newName.isEmpty()) return;
         run(repo.updateName(newName), r -> {
@@ -83,7 +83,7 @@ public class ProfileViewModel extends BaseViewModel {
         });
     }
 
-    /** POST /auth/change-password */
+    // đổi mật khẩu
     public void changePassword(String oldPw, String newPw) {
         if (newPw.length() < 6) {
             passwordError.setValue(new Event<>(str(R.string.err_password_len)));

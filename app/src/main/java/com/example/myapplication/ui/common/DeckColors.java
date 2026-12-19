@@ -2,7 +2,7 @@ package com.example.myapplication.ui.common;
 
 import com.example.myapplication.R;
 
-/** Màu của bộ thẻ: backend không lưu màu nên chọn theo id cho ổn định. */
+// backend không lưu màu nên lấy màu theo id của bộ thẻ
 public final class DeckColors {
     private DeckColors() {}
 

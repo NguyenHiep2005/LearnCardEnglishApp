@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Danh sách từ trong một bộ thẻ. Chủ bộ thẻ: chạm để sửa, nhấn giữ để xóa. */
+// adapter danh sách từ, chủ bộ thẻ bấm để sửa, giữ để xóa
 public class CardAdapter extends RecyclerView.Adapter<CardAdapter.VH> {
 
     public interface Listener {

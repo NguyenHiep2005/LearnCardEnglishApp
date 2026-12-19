@@ -14,10 +14,10 @@ import com.example.myapplication.ui.common.BaseViewModel;
 import java.util.Calendar;
 import java.util.List;
 
-/** Trang chủ: gộp /stats và /decks thành HomeState, chọn hành động cho nút chính. */
+// trang chủ: lấy stats với danh sách bộ thẻ, chọn việc cho nút chính
 public class HomeViewModel extends BaseViewModel {
 
-    /** Nút chính: ôn thẻ đến hạn / học từ mới / không có gì để làm. */
+    // nút chính: ôn thẻ đến hạn, học từ mới hoặc không có gì
     public enum Action { REVIEW_ALL, LEARN_NEW, NONE }
 
     public static class HomeState {
@@ -38,11 +38,11 @@ public class HomeViewModel extends BaseViewModel {
 
     public LiveData<HomeState> getState() { return state; }
     public LiveData<List<DeckOut>> getDecks() { return decks; }
-    /** null = không có từ nào để hiện. */
+    // null là không có từ để hiện
     public LiveData<CardOut> getWordOfDay() { return wordOfDay; }
     public String userName() { return session.userName(); }
 
-    /** Gọi mỗi lần màn hình hiện lại để số liệu luôn mới. */
+    // mỗi lần vào lại màn hình thì gọi để cập nhật số liệu
     public void load() {
         run(repo.stats(), r -> {
             if (r.isSuccess()) { stats = r.data; combine(); }
@@ -81,7 +81,7 @@ public class HomeViewModel extends BaseViewModel {
         state.setValue(s);
     }
 
-    /** Từ của ngày: chọn theo ngày trong năm từ bộ thẻ đầu tiên có từ. */
+    // từ của ngày: lấy theo ngày trong năm
     private void loadWordOfDay(List<DeckOut> list) {
         DeckOut source = null;
         for (DeckOut d : list) if (d.cardCount > 0) { source = d; break; }

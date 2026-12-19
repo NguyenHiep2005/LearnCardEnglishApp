@@ -2,7 +2,7 @@ package com.example.myapplication.data.model;
 
 import java.util.Locale;
 
-/** Giọng phát âm tiếng Anh: Mỹ (US) hoặc Anh (UK). */
+// giọng đọc: Mỹ (US) hoặc Anh (UK)
 public enum Accent {
     US(Locale.US),
     UK(Locale.UK);
@@ -11,7 +11,7 @@ public enum Accent {
 
     Accent(Locale locale) { this.locale = locale; }
 
-    /** Đọc từ giá trị đã lưu; giá trị lạ -> US. */
+    // lấy giọng từ giá trị đã lưu, không khớp thì mặc định US
     public static Accent from(String name) {
         for (Accent a : values()) if (a.name().equals(name)) return a;
         return US;

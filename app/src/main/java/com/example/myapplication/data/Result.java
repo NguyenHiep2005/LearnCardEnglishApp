@@ -1,13 +1,13 @@
 package com.example.myapplication.data;
 
-/** Kết quả một lần gọi API: đang tải / thành công / lỗi. */
+// kết quả gọi api: đang tải, thành công hoặc lỗi
 public final class Result<T> {
     public enum Status { LOADING, SUCCESS, ERROR }
 
     public final Status status;
     public final T data;
     public final String error;
-    /** Mã HTTP khi lỗi từ server (0 nếu lỗi mạng). */
+    // mã lỗi http, bằng 0 là lỗi mạng
     public final int code;
 
     private Result(Status status, T data, String error, int code) {

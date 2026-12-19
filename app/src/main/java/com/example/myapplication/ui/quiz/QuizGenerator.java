@@ -10,20 +10,18 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 
-/**
- * Sinh câu hỏi trắc nghiệm 4 lựa chọn từ các từ của một bộ thẻ (chỉ chạy trên máy,
- * không ảnh hưởng lịch ôn). Mỗi câu ngẫu nhiên hỏi theo một trong hai chiều:
- * từ -> nghĩa, hoặc nghĩa -> từ. Đáp án nhiễu lấy từ các thẻ khác trong cùng bộ.
- */
+// tạo câu hỏi trắc nghiệm 4 đáp án từ các từ trong bộ thẻ
+// mỗi câu hỏi ngẫu nhiên từ -> nghĩa hoặc nghĩa -> từ
+// đáp án sai lấy từ các thẻ khác trong bộ
 public final class QuizGenerator {
 
-    /** Cần ít nhất chừng này từ (đáp án khác nhau) mới có đủ 4 lựa chọn. */
+    // số từ ít nhất để có đủ 4 đáp án
     public static final int MIN_CARDS = 4;
     public static final int OPTIONS = 4;
 
     public static final class Question {
         public final CardOut card;
-        /** true: hiện từ, chọn nghĩa; false: hiện nghĩa, chọn từ. */
+        // true: hỏi nghĩa, false: hỏi từ
         public final boolean askMeaning;
         public final List<String> options;
         public final int correctIndex;
@@ -41,20 +39,20 @@ public final class QuizGenerator {
 
     private QuizGenerator() {}
 
-    /** Số đáp án khác nhau theo chiều hỏi (không phân biệt hoa thường, khoảng trắng). */
+    // đếm số đáp án khác nhau
     static int distinct(List<CardOut> cards, boolean askMeaning) {
         Map<String, Boolean> seen = new LinkedHashMap<>();
         for (CardOut c : cards) seen.put(key(answerOf(c, askMeaning)), true);
         return seen.size();
     }
 
-    /** Bộ thẻ có đủ từ để làm trắc nghiệm không. */
+    // check bộ thẻ có đủ từ để làm trắc nghiệm không
     public static boolean canQuiz(List<CardOut> cards) {
         return cards != null
                 && (distinct(cards, true) >= MIN_CARDS || distinct(cards, false) >= MIN_CARDS);
     }
 
-    /** Tối đa {@code max} câu, mỗi từ xuất hiện nhiều nhất một lần. */
+    // tạo tối đa max câu, mỗi từ chỉ hỏi 1 lần
     public static List<Question> build(List<CardOut> cards, int max, Random rnd) {
         List<Question> out = new ArrayList<>();
         if (!canQuiz(cards)) return out;
@@ -73,7 +71,7 @@ public final class QuizGenerator {
 
     private static Question question(CardOut card, List<CardOut> all, boolean askMeaning, Random rnd) {
         String correct = answerOf(card, askMeaning);
-        // Đáp án nhiễu: khác đáp án đúng và khác nhau đôi một
+        // đáp án sai: không trùng đáp án đúng và không trùng nhau
         Map<String, String> distractors = new LinkedHashMap<>();
         List<CardOut> pool = new ArrayList<>(all);
         Collections.shuffle(pool, rnd);

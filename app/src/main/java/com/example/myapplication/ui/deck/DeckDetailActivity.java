@@ -49,7 +49,7 @@ public class DeckDetailActivity extends AppCompatActivity implements CardAdapter
 
         View header = findViewById(R.id.header);
         UiUtils.applyInsets(header, true, false);
-        // Nền màu của header chạy sát mép màn hình; chỉ nội dung mới tránh phần khuyết camera
+        // nền header kéo sát mép, chỉ phần nội dung là tránh camera
         UiUtils.applyInsets(findViewById(R.id.body), false, false);
         UiUtils.applyInsets(findViewById(R.id.root), false, true, false);
         header.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, DeckColors.color(deckId))));
@@ -83,7 +83,7 @@ public class DeckDetailActivity extends AppCompatActivity implements CardAdapter
         });
         vm.getCardsError().observe(this, err -> {
             if (err == null) return;
-            // Chưa tải được danh sách từ (mất mạng): báo ngay tại chỗ, chạm để thử lại
+            // mất mạng không tải được từ thì báo lỗi, bấm vào để tải lại
             TextView empty = findViewById(R.id.tvEmpty);
             empty.setText(err + "\n" + getString(R.string.tap_to_retry));
             empty.setOnClickListener(x -> vm.load());
@@ -125,14 +125,14 @@ public class DeckDetailActivity extends AppCompatActivity implements CardAdapter
 
         findViewById(R.id.btnStudy).setEnabled(deck.cardCount > 0);
         findViewById(R.id.btnQuiz).setEnabled(deck.cardCount > 0);
-        // Chủ bộ: sửa / xóa; người khác: sao chép về bộ của mình
+        // chủ bộ thì được sửa / xóa, người khác thì chỉ sao chép
         findViewById(R.id.btnEdit).setVisibility(deck.isOwner ? View.VISIBLE : View.GONE);
         findViewById(R.id.btnDelete).setVisibility(deck.isOwner ? View.VISIBLE : View.GONE);
         findViewById(R.id.btnCopy).setVisibility(deck.isOwner ? View.GONE : View.VISIBLE);
         findViewById(R.id.fabAdd).setVisibility(deck.isOwner ? View.VISIBLE : View.GONE);
     }
 
-    /** Trắc nghiệm cần đủ từ khác nghĩa nhau để có 4 lựa chọn; thiếu thì báo luôn. */
+    // trắc nghiệm cần đủ từ để có 4 đáp án, không đủ thì báo
     private void openQuiz() {
         DeckDetailViewModel.CardsState s = vm.getCards().getValue();
         if (s != null && !QuizGenerator.canQuiz(s.cards)) {

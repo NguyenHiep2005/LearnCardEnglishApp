@@ -1,10 +1,8 @@
 package com.example.myapplication.data;
 
-/**
- * Bản Java của schedule() trong backend/app/scheduler.py.
- * Làm tròn bằng Math.rint (half-even) giống round() của Python.
- * Chỉ dùng để HIỂN THỊ khoảng ôn dự kiến trên nút đánh giá; backend vẫn là nơi tính thật.
- */
+// viết lại hàm schedule() bên backend bằng java
+// dùng Math.rint để làm tròn cho giống python
+// chỉ dùng để hiện số ngày lên nút, còn tính thật là ở backend
 public final class Scheduler {
     private Scheduler() {}
 

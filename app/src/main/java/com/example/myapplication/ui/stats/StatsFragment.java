@@ -22,7 +22,7 @@ import com.google.android.material.progressindicator.CircularProgressIndicator;
 
 import java.util.List;
 
-/** Thống kê: vẽ StatsViewModel.StatsState (streak, biểu đồ 7 ngày, tỷ lệ nhớ). */
+// màn thống kê: streak, biểu đồ 7 ngày, tỷ lệ nhớ
 public class StatsFragment extends Fragment {
 
     private StatsViewModel vm;
@@ -70,7 +70,7 @@ public class StatsFragment extends Fragment {
         buildBars(v.findViewById(R.id.bars), s.days, s.maxCount);
     }
 
-    /** 7 vòng tròn trong thẻ streak: ngày có ôn bài có nền trắng. */
+    // 7 vòng tròn streak, ngày nào có học thì tô trắng
     private void buildWeekDots(LinearLayout row, List<StatsViewModel.DayBar> days) {
         row.removeAllViews();
         for (int i = 0; i < days.size(); i++) {
@@ -92,7 +92,7 @@ public class StatsFragment extends Fragment {
         }
     }
 
-    /** Biểu đồ cột vẽ bằng View, không cần thư viện ngoài. */
+    // tự vẽ biểu đồ cột bằng View
     private void buildBars(LinearLayout container, List<StatsViewModel.DayBar> days, int max) {
         container.removeAllViews();
         int maxH = UiUtils.dp(container, 120);

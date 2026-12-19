@@ -120,7 +120,7 @@ public class HomeFragment extends Fragment {
         card.setVisibility(View.VISIBLE);
     }
 
-    /** Ô thống kê nhỏ dùng chung (layout view_stat_tile / view_legend_row). */
+    // ô thống kê nhỏ
     public static void bindTile(View tile, int value, int labelRes, int colorRes) {
         ((TextView) tile.findViewById(R.id.tvValue)).setText(String.valueOf(value));
         ((TextView) tile.findViewById(R.id.tvLabel)).setText(labelRes);

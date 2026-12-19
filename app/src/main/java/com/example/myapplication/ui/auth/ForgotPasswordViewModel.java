@@ -14,17 +14,15 @@ import com.example.myapplication.ui.common.BaseViewModel;
 import com.example.myapplication.ui.common.Event;
 import com.example.myapplication.ui.common.FieldError;
 
-/**
- * Quên mật khẩu, 2 bước:
- * 1. nhập email -> POST /auth/forgot-password (server gửi mã 6 số);
- * 2. nhập mã + mật khẩu mới -> POST /auth/reset-password (thành công thì đăng nhập luôn).
- */
+// quên mật khẩu có 2 bước:
+// b1: nhập email, gọi api forgot-password để server gửi mã 6 số
+// b2: nhập mã với mật khẩu mới, gọi api reset-password, đúng thì đăng nhập luôn
 public class ForgotPasswordViewModel extends BaseViewModel {
 
     public enum Step { EMAIL, CODE }
     public enum Field { EMAIL, CODE, PASSWORD, CONFIRM }
 
-    /** Khớp với RESET_CODE_RESEND_SECONDS của backend. */
+    // để giống thời gian chờ bên backend
     private static final int RESEND_SECONDS = 60;
 
     private final MutableLiveData<Step> step = new MutableLiveData<>(Step.EMAIL);
@@ -48,7 +46,7 @@ public class ForgotPasswordViewModel extends BaseViewModel {
 
     public LiveData<Step> getStep() { return step; }
     public LiveData<Boolean> getLoading() { return loading; }
-    /** Số giây còn phải chờ trước khi được gửi lại mã (0 = gửi được). */
+    // số giây phải chờ mới được gửi lại mã, bằng 0 là gửi được
     public LiveData<Integer> getResendIn() { return resendIn; }
     public LiveData<Event<FieldError<Field>>> getFieldError() { return fieldError; }
     public LiveData<Event<Boolean>> getLoggedIn() { return loggedIn; }
@@ -94,7 +92,7 @@ public class ForgotPasswordViewModel extends BaseViewModel {
                 toast(R.string.password_reset_done);
                 loggedIn.setValue(new Event<>(true));
             } else if (r.code == 400) {
-                error(Field.CODE, r.error); // mã sai / hết hạn / sai quá nhiều lần
+                error(Field.CODE, r.error); // mã sai, hết hạn hoặc nhập sai nhiều lần
             } else {
                 toast(r.error);
             }

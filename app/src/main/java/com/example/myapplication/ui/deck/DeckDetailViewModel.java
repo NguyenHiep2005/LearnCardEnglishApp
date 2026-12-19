@@ -19,10 +19,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Chi tiết bộ thẻ: thông tin bộ, danh sách từ kèm trạng thái, các thao tác sửa/xóa/sao chép. */
+// chi tiết bộ thẻ: thông tin bộ, danh sách từ, sửa / xóa / sao chép
 public class DeckDetailViewModel extends BaseViewModel {
 
-    /** Danh sách từ + trạng thái học từng từ (rỗng khi chưa tải xong /study). */
+    // danh sách từ kèm trạng thái học
     public static class CardsState {
         public final List<CardOut> cards;
         public final Map<Integer, CardStatus> status;
@@ -49,16 +49,16 @@ public class DeckDetailViewModel extends BaseViewModel {
 
     public LiveData<DeckOut> getDeck() { return deck; }
     public LiveData<CardsState> getCards() { return cards; }
-    /** Lỗi tải danh sách từ khi chưa có gì để hiện (mất mạng...); null = không lỗi. */
+    // lỗi khi tải danh sách từ, null là không lỗi
     public LiveData<String> getCardsError() { return cardsError; }
-    /** Đóng màn hình (bộ đã bị xóa hoặc không còn quyền xem). */
+    // đóng màn hình khi bộ bị xóa hoặc không có quyền xem
     public LiveData<Event<Boolean>> getClose() { return close; }
-    /** Mở một bộ thẻ khác (bản sao vừa tạo). */
+    // mở bộ thẻ vừa sao chép
     public LiveData<Event<Integer>> getOpenDeck() { return openDeck; }
 
     public boolean isOwner() { return deck.getValue() != null && deck.getValue().isOwner; }
 
-    /** 3 lần gọi: thông tin bộ, danh sách từ, và /study để biết trạng thái từng thẻ. */
+    // gọi 3 api: thông tin bộ, danh sách từ và study để lấy trạng thái
     public void load() {
         run(repo.deck(deckId), r -> {
             if (r.isSuccess()) deck.setValue(r.data);
@@ -69,7 +69,7 @@ public class DeckDetailViewModel extends BaseViewModel {
         });
         run(repo.cards(deckId), r -> {
             if (r.isSuccess()) { cardList = r.data; cardsError.setValue(null); combine(); }
-            // 404 đã được xử lý ở trên (đóng màn hình); lần tải lại thất bại thì giữ danh sách cũ
+            // lỗi 404 xử lý ở trên rồi, tải lại bị lỗi thì giữ danh sách cũ
             else if (r.code != 404 && cardList == null) cardsError.setValue(r.error);
         });
         run(repo.study(deckId), r -> {

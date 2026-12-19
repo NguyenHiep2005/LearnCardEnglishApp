@@ -25,7 +25,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         vm = new ViewModelProvider(this).get(AuthViewModel.class);
-        if (vm.hasSession()) { // đã đăng nhập trước đó
+        if (vm.hasSession()) { // đã đăng nhập rồi
             goMain();
             return;
         }

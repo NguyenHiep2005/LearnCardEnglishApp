@@ -13,7 +13,7 @@ import retrofit2.http.PUT;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 
-/** Các endpoint của backend FastAPI (xem backend/README.md). */
+// khai báo các api gọi tới backend (FastAPI)
 public interface ApiService {
 
     @POST("auth/register") Call<TokenOut> register(@Body RegisterIn body);

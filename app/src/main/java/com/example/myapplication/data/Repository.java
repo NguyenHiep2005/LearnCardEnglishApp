@@ -22,10 +22,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-/**
- * Lớp duy nhất giao tiếp với API. Mỗi hàm trả về LiveData&lt;Result&lt;T&gt;&gt;:
- * phát LOADING trước, sau đó SUCCESS hoặc ERROR (kèm thông báo tiếng Việt).
- */
+// class này dùng để gọi api
+// hàm nào cũng trả về LiveData: đầu tiên là LOADING, sau đó là SUCCESS hoặc ERROR
 public final class Repository {
 
     private static Repository instance;
@@ -44,7 +42,7 @@ public final class Repository {
         return instance;
     }
 
-    // ---------- Auth ----------
+    // ===== đăng nhập / đăng ký =====
     public LiveData<Result<TokenOut>> login(String email, String password) {
         return saveSession(api.login(new LoginIn(email, password)));
     }
@@ -75,18 +73,18 @@ public final class Repository {
         return call(api.changePassword(new ChangePasswordIn(oldPw, newPw)));
     }
 
-    /** Gửi mã đặt lại mật khẩu tới email (server luôn trả 204, kể cả email chưa đăng ký). */
+    // gửi mã đổi mật khẩu về email (email chưa đăng ký server cũng trả về ok)
     public LiveData<Result<Void>> forgotPassword(String email) {
         return call(api.forgotPassword(new ForgotPasswordIn(email)));
     }
 
-    /** Đặt mật khẩu mới bằng mã trong email; thành công thì lưu phiên đăng nhập luôn. */
+    // đặt lại mật khẩu bằng mã trong email, xong thì lưu đăng nhập luôn
     public LiveData<Result<TokenOut>> resetPassword(String email, String code, String newPassword) {
         return saveSession(api.resetPassword(new ResetPasswordIn(email, code, newPassword)));
     }
 
-    // ---------- Bộ thẻ ----------
-    /** scope: all | mine | public */
+    // ===== bộ thẻ =====
+    // scope có 3 loại: all, mine, public
     public LiveData<Result<List<DeckOut>>> decks(String q, String scope) {
         return call(api.decks(q == null || q.isEmpty() ? null : q, scope));
     }
@@ -100,24 +98,22 @@ public final class Repository {
     public LiveData<Result<Void>> deleteDeck(int id) { return call(api.deleteDeck(id)); }
     public LiveData<Result<DeckOut>> copyDeck(int id) { return call(api.copyDeck(id)); }
 
-    // ---------- Từ vựng ----------
+    // ===== từ vựng =====
     public LiveData<Result<List<CardOut>>> cards(int deckId) { return call(api.cards(deckId)); }
     public LiveData<Result<CardOut>> saveCard(int deckId, Integer cardId, CardIn body) {
         return call(cardId == null ? api.createCard(deckId, body) : api.updateCard(cardId, body));
     }
     public LiveData<Result<Void>> deleteCard(int cardId) { return call(api.deleteCard(cardId)); }
 
-    // ---------- Học ----------
-    /** Toàn bộ thẻ đến hạn + thẻ mới của một bộ (dùng cả để biết trạng thái từng thẻ). */
+    // ===== học =====
+    // lấy thẻ đến hạn và thẻ mới của 1 bộ
     public LiveData<Result<StudyOut>> study(int deckId) { return call(api.study(deckId, 200, 500)); }
 
-    /** Phiên học một bộ: tối đa 20 thẻ mới như mặc định của backend. */
+    // lấy thẻ để học, tối đa 20 thẻ mới
     public LiveData<Result<StudyOut>> studySession(int deckId) { return call(api.study(deckId, 20, 100)); }
 
-    /**
-     * Thẻ đến hạn của mọi bộ (backend chưa có endpoint gộp):
-     * lấy danh sách bộ có due_count &gt; 0 rồi gọi /study cho từng bộ.
-     */
+    // lấy thẻ đến hạn của tất cả các bộ
+    // backend chưa có api này nên phải lấy từng bộ có due_count > 0 rồi gọi study
     public LiveData<Result<List<StudyCard>>> allDueCards() {
         MutableLiveData<Result<List<StudyCard>>> live = new MutableLiveData<>(Result.loading());
         enqueue(api.decks(null, "all"), r -> {
@@ -144,10 +140,10 @@ public final class Repository {
         return call(api.review(cardId, new ReviewIn(rating)));
     }
 
-    // ---------- Thống kê ----------
+    // ===== thống kê =====
     public LiveData<Result<StatsOut>> stats() { return call(api.stats()); }
 
-    // ---------- Tiện ích ----------
+    // ===== hàm phụ =====
     private interface Done<T> { void on(Result<T> r); }
 
     private <T> LiveData<Result<T>> call(Call<T> call) {
@@ -171,7 +167,7 @@ public final class Repository {
         });
     }
 
-    /** Đọc {"detail": "..."} hoặc {"detail": [{"msg": ...}]} (lỗi 422) từ FastAPI. */
+    // lấy câu báo lỗi trong "detail" mà FastAPI trả về
     private String errorMessage(Response<?> res) {
         try (okhttp3.ResponseBody body = res.errorBody()) {
             if (body != null) {
@@ -184,7 +180,7 @@ public final class Repository {
                 }
             }
         } catch (Exception ignored) {
-            // rơi xuống thông báo chung
+            // không đọc được thì dùng câu báo lỗi chung
         }
         return app.getString(R.string.err_server, res.code());
     }

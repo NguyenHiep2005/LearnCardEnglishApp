@@ -34,12 +34,12 @@ public class ProfileFragment extends Fragment {
 
     private ProfileViewModel vm;
     private Speaker speaker;
-    /** Hộp thoại đổi mật khẩu đang mở (để hiện lỗi / đóng khi thành công). */
+    // dialog đổi mật khẩu đang mở
     private AlertDialog passwordDialog;
     private TextInputLayout tilOldPw, tilNewPw;
     private MaterialSwitch swReminder;
 
-    /** Xin quyền thông báo (Android 13+) khi bật nhắc học; bị từ chối thì tắt công tắc. */
+    // xin quyền thông báo khi bật nhắc học, không cho thì tắt công tắc
     private final ActivityResultLauncher<String> notifPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
                 if (granted) return;
@@ -122,7 +122,7 @@ public class ProfileFragment extends Fragment {
         vm.load();
     }
 
-    /** Chọn giọng US/UK; chọn xong đọc thử một câu mẫu để nghe khác biệt. */
+    // chọn giọng US/UK, chọn xong đọc thử 1 câu
     private void pickVoice() {
         Accent[] options = Accent.values();
         String[] labels = {getString(R.string.voice_us), getString(R.string.voice_uk)};

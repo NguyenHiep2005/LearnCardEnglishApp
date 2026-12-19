@@ -13,12 +13,12 @@ import com.example.myapplication.ui.common.BaseViewModel;
 import com.example.myapplication.ui.common.Event;
 import com.example.myapplication.ui.common.FieldError;
 
-/** Thêm / sửa một từ: kiểm tra dữ liệu và gọi POST hoặc PUT. */
+// thêm / sửa từ: check dữ liệu rồi gọi api POST hoặc PUT
 public class AddCardViewModel extends BaseViewModel {
 
     public enum Field { WORD, MEANING }
 
-    /** Kết quả lưu thành công: có đóng màn hình không. */
+    // lưu xong thì báo có đóng màn hình hay không
     public static class Saved {
         public final String word;
         public final boolean close;
@@ -27,7 +27,7 @@ public class AddCardViewModel extends BaseViewModel {
     }
 
     private int deckId;
-    private Integer cardId; // null = thêm mới
+    private Integer cardId; // null là thêm mới
     private boolean initialized = false;
     private final MutableLiveData<String> deckTitle = new MutableLiveData<>();
     private final MutableLiveData<Boolean> busy = new MutableLiveData<>(false);
@@ -36,7 +36,7 @@ public class AddCardViewModel extends BaseViewModel {
 
     public AddCardViewModel(@NonNull Application app) { super(app); }
 
-    /** Gọi trong onCreate; chỉ chạy lần đầu (không chạy lại khi xoay màn hình). */
+    // gọi trong onCreate, chỉ chạy lần đầu thôi
     public void init(int deckId, @Nullable Integer cardId) {
         if (initialized) return;
         initialized = true;
