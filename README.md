@@ -2,9 +2,6 @@
 
 Ứng dụng Android giúp học từ vựng tiếng Anh bằng thẻ ghi nhớ và lặp lại ngắt quãng.
 
-
-> Soạn từ mô tả chức năng, **chưa đối chiếu với nội dung Figma**.
-
 ## 1. Chức năng
 
 - **MVP:** đăng ký/đăng nhập, CRUD bộ thẻ và từ vựng, tìm kiếm bộ thẻ, lật thẻ, đánh giá mức nhớ, lịch ôn, thống kê, streak
