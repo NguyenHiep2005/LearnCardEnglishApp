@@ -336,7 +336,7 @@ Mỗi lần **push lên nhánh `main`**, Render tự deploy lại và tự chạ
 
 Hướng dẫn đầy đủ, có cả lệnh cụ thể: [`backend/DEPLOY.md`](backend/DEPLOY.md)
 
-> Không bao giờ commit connection string, `SECRET_KEY` hay file `.env` lên Git.
+
 
 ---
 
@@ -388,7 +388,7 @@ Hướng dẫn đầy đủ, có cả lệnh cụ thể: [`backend/DEPLOY.md`](b
 | `review_logs` | Lịch sử mỗi lần ôn, dùng cho thống kê |
 | `password_resets` | Mã quên mật khẩu (chỉ lưu bản băm) |
 
-Bảng được tạo bằng Alembic (`backend/alembic/versions/`). Không tạo bảng bằng tay.
+
 
 ### Thuật toán ôn tập (`backend/app/scheduler.py`)
 
