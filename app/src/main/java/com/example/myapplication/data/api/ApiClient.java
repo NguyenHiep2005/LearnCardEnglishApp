@@ -20,7 +20,7 @@ import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
-// tạo retrofit 1 lần thôi, tự thêm token vào header, nếu bị 401 thì xử lý luôn
+
 public final class ApiClient {
 
     private static ApiService service;

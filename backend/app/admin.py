@@ -1,10 +1,4 @@
-"""Trang quản trị /admin (sqladmin): quản lý người dùng, bộ thẻ, từ vựng.
 
-Chỉ tài khoản có users.is_admin = true mới đăng nhập được. Mật khẩu (password_hash)
-không bao giờ hiện ra: không có trong danh sách, trang chi tiết hay form sửa.
-Đổi mật khẩu cho người dùng bằng ô "Mật khẩu mới" (để trống thì giữ nguyên).
-Tạo admin đầu tiên: python -m app.create_admin <email>
-"""
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 

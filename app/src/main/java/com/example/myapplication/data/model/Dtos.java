@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-// các class nhận/gửi dữ liệu với api, đặt giống bên backend
+// các class nhận/gửi dữ liệu với api, backend
 public final class Dtos {
     private Dtos() {}
 
